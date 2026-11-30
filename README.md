@@ -68,7 +68,7 @@ flowchart LR
   - **黑盒降维**：明确写清用什么现成工具或简化规则绕开，以及这样做会牺牲什么，禁止 AI 擅自从零造轮子。
 - **刚开始只有 1 份文件，变复杂了才按需拆**：
   - 起步阶段默认只产 **1 份**文档（`<project-slug>-domain-context.md`），零多余流程负担；
-  - 只有当对话变长开始遗忘规则、某个模块规则越调越细、或者改一处容易坏一片时（经你确认），才会拆成 **1 份总地图 + 按需挂载的分领域子文档**（修改前自动提醒影响范围，并用只读边界用例防止改崩）。
+  - 只有当对话变长开始遗忘规则、某个模块规则越调越细、或者改一处容易坏一片时（经你确认），才会拆成 **1 份总地图 + 按需挂载的分领域子文档**（复杂小工具还可按需懒剥离带元头的 `specs/` 工程明细与 `_index.md` 索引表，以及 `decisions.md` 技术权衡与跨切片挂起备忘；修改前自动提醒影响范围，并用只读边界用例防止改崩）。
 
 ---
 
@@ -138,7 +138,7 @@ flowchart LR
 │   ├── runtime/                                          # [运行态] 安装用（导入时建议重命名为 idea-domain-grounding）
 │   │   ├── SKILL.md
 │   │   └── references/
-│   │       └── deepening-guide.md                        # 复杂项目拆分成“总地图 + 子文档”时的按需指引
+│   │       └── deepening-guide.md                        # 复杂项目拆分总地图/子文档、L2 specs 索引与决策账本的按需指引
 │   └── dev-context/                                      # [开发态] 本 Skill 自身的设计底座与证据账本
 │       ├── idea-domain-grounding-map.md
 │       ├── idea-domain-grounding-domain-context-contract.md
