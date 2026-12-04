@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 236" width="880" height="236" role="img" aria-label="AI Engineering Skill Suite editorial hero banner (light)">
+  <rect x="1" y="1" width="878" height="234" rx="16" fill="#FAF9F5" stroke="#E5E4DF" stroke-width="1"/>
+
+  <!-- Left editorial column -->
+  <text x="42" y="52" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" letter-spacing="1.3" fill="#C86A4B">AI ENGINEERING SKILL SUITE · 4-STAGE GOVERNANCE</text>
+
+  <text x="42" y="96" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif" font-size="27" font-weight="500" fill="#141413">研发构思与开发连续性四件套</text>
+  <text x="42" y="130" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif" font-size="20" font-weight="400" fill="#706F6A">从模糊痛点到 Git 锚定的全周期工程治理</text>
+
+  <text x="42" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#43423E">拆解 AI 研发四大断档：问题不清 · 跨界失控 · 轻信二手 · 换窗失忆</text>
+
+  <line x1="42" y1="182" x2="520" y2="182" stroke="#E5E4DF" stroke-width="1"/>
+  <text x="42" y="204" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#706F6A">PURE MARKDOWN · GIT-FIRST (91.4%) · L4 ZERO DOC TAX · SW / HW</text>
+
+  <!-- Right minimalist editorial governance miniature -->
+  <rect x="556" y="30" width="282" height="176" rx="12" fill="#FFFFFF" stroke="#E5E4DF" stroke-width="1"/>
+
+  <!-- Clean orthogonal connectors -->
+  <line x1="686" y1="73" x2="708" y2="73" stroke="#C86A4B" stroke-width="1.3"/>
+  <line x1="630" y1="92" x2="630" y2="124" stroke="#8A8880" stroke-width="1.2"/>
+  <line x1="764" y1="92" x2="764" y2="124" stroke="#8A8880" stroke-width="1.2"/>
+  <line x1="686" y1="143" x2="708" y2="143" stroke="#8A8880" stroke-width="1.2"/>
+
+  <!-- Top-left focal card: Grounding -->
+  <rect x="574" y="54" width="112" height="38" rx="8" fill="#F9EFEA" stroke="#D98B6F" stroke-width="1.2"/>
+  <rect x="575" y="60" width="3.5" height="26" rx="1.5" fill="#C86A4B"/>
+  <text x="633" y="77" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#141413">基座 L0/L1</text>
+
+  <!-- Top-right card: Evidence -->
+  <rect x="708" y="54" width="112" height="38" rx="8" fill="#FAF9F5" stroke="#82966A" stroke-width="1.2"/>
+  <rect x="709" y="60" width="3.5" height="26" rx="1.5" fill="#657A4B"/>
+  <text x="767" y="77" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#141413">证据 EV/规格</text>
+
+  <!-- Bottom-left card: Continuity -->
+  <rect x="574" y="124" width="112" height="38" rx="8" fill="#FAF9F5" stroke="#6F8B9D" stroke-width="1.2"/>
+  <rect x="575" y="130" width="3.5" height="26" rx="1.5" fill="#4E6B7E"/>
+  <text x="633" y="147" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#141413">连续性三账本</text>
+
+  <!-- Bottom-right dark workbench card: Git Truth -->
+  <rect x="708" y="124" width="112" height="38" rx="8" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+  <rect x="709" y="130" width="3.5" height="26" rx="1.5" fill="#B291AC"/>
+  <text x="767" y="147" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#ECEAE4">Git HEAD</text>
+
+  <text x="697" y="189" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#706F6A">4 SKILLS · SINGLE TRUTH · ZERO BLOAT</text>
+</svg>

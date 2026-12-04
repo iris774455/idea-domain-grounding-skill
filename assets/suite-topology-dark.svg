@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 414" width="1080" height="414" role="img" aria-label="四件套治理下受管项目的文件与 Git 实态依赖图谱 (dark)">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#7A7870" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-hi-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#E08668" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1078" height="412" rx="14" fill="#161614" stroke="#32312C" stroke-width="1"/>
+  <text x="32" y="32" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="1.2" fill="#E08668">GOVERNED PROJECT · SINGLE-PLANE FILE &amp; GIT TOPOLOGY</text>
+  <text x="32" y="56" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif" font-size="18.5" font-weight="500" fill="#F2F0EA">四件套治理下受管项目的文件与 Git 实态依赖图谱<tspan fill="#9A9890"> · 11 实体 / 单一项目本体平面</tspan></text>
+  <circle cx="36" cy="75" r="4" fill="#E08668"/>
+  <text x="45" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C7C5BD">构思与领域基座</text>
+  <circle cx="150" cy="75" r="4" fill="#94AB74"/>
+  <text x="159" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C7C5BD">一手证据与现行规格</text>
+  <circle cx="288" cy="75" r="4" fill="#7FA3BA"/>
+  <text x="297" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C7C5BD">跨窗连续性三账本</text>
+  <circle cx="414" cy="75" r="4" fill="#B291AC"/>
+  <text x="423" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C7C5BD">代码与物理真值层</text>
+  <text x="1048" y="54" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#9A9890">PURE MARKDOWN · GIT-FIRST</text>
+  <rect x="28" y="94" width="744" height="294" rx="12" fill="#1B1B18" stroke="#3D3C36" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="42" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#9A9890">受管项目文档治理层（纯 Markdown · 随工程演进，与代码仓同管或独立文档仓）</text>
+  <rect x="800" y="94" width="252" height="294" rx="12" fill="#1B1B18" stroke="#8E6E88" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="814" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#CAAAC4">代码与物理真值（冲突时代码优先）</text>
+  <path d="M 154.0 196.0 L 154.0 216.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 264.0 244.0 C 275.7 244.0, 278.3 162.0, 290.0 162.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 264.0 256.0 C 275.7 256.0, 278.3 338.0, 290.0 338.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 154.0 304.0 L 154.0 284.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 264.0 332.0 C 275.7 332.0, 278.3 258.0, 290.0 258.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 264.0 344.0 C 275.7 344.0, 278.3 338.0, 290.0 338.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 400.0 196.0 L 400.0 216.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 400.0 304.0 L 400.0 284.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 510.0 162.0 C 521.7 162.0, 524.3 162.0, 536.0 162.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 510.0 242.0 C 521.7 242.0, 524.3 170.0, 536.0 170.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 510.0 258.0 C 521.7 258.0, 524.3 338.0, 536.0 338.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 646.0 196.0 L 646.0 216.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 756.0 162.0 C 783.0 162.0, 789.0 168.0, 816.0 168.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 756.0 244.0 C 783.0 244.0, 789.0 200.0, 816.0 200.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 756.0 338.0 C 783.0 338.0, 789.0 224.0, 816.0 224.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" marker-end="url(#arr-dark)"/>
+  <path d="M 756.0 258.0 C 783.0 258.0, 789.0 326.0, 816.0 326.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+  <path d="M 926.0 260.0 L 926.0 280.0" fill="none" stroke="#7A7870" stroke-width="1.25" opacity="0.85" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+  <g>
+    <rect x="44" y="128" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="45" y="134" width="4" height="56" rx="2" fill="#E08668"/>
+    <text x="58" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-problem-brief.md</text>
+    <text x="58" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">4槽交接卡 · 痛点/底线/裁剪</text>
+    <text x="58" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">由 problem-to-idea 按需产出</text>
+  </g>
+  <g>
+    <rect x="44" y="216" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="45" y="222" width="4" height="56" rx="2" fill="#E08668"/>
+    <text x="58" y="239" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-map.md (L0 路由根)</text>
+    <text x="58" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">≤100行 · R/S/W 与 T/IF/INV</text>
+    <text x="58" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">由 idea-domain-grounding 维护</text>
+  </g>
+  <g>
+    <rect x="44" y="304" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#728757" stroke-width="1.2"/>
+    <rect x="45" y="310" width="4" height="56" rx="2" fill="#94AB74"/>
+    <text x="58" y="327" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-evidence.md</text>
+    <text x="58" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">4行 EV-xx 卡 · L1 纯净三态</text>
+    <text x="58" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">由 domain-evidence 实证维护</text>
+  </g>
+  <g>
+    <rect x="290" y="128" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="291" y="134" width="4" height="56" rx="2" fill="#E08668"/>
+    <text x="304" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-domain-*.md (L1 子域)</text>
+    <text x="304" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">≤80行 · 机制表/ACT/只读 GC</text>
+    <text x="304" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">单挂 1 份主 L1 · 写查分离</text>
+  </g>
+  <g>
+    <rect x="290" y="216" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#728757" stroke-width="1.2"/>
+    <rect x="291" y="222" width="4" height="56" rx="2" fill="#94AB74"/>
+    <text x="304" y="239" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">specs/*.md (现行规格)</text>
+    <text x="304" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">删旧留新快照 · 禁留死方案</text>
+    <text x="304" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">由 dev-continuity L2 维护</text>
+  </g>
+  <g>
+    <rect x="290" y="304" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="291" y="310" width="4" height="56" rx="2" fill="#E08668"/>
+    <text x="304" y="327" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-decisions.md</text>
+    <text x="304" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">DEC 权衡墓碑 · PEND 挂起队列</text>
+    <text x="304" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">跨切片联动与防盲从护栏</text>
+  </g>
+  <g>
+    <rect x="536" y="128" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#5E7D92" stroke-width="1.2"/>
+    <rect x="537" y="134" width="4" height="56" rx="2" fill="#7FA3BA"/>
+    <text x="550" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">HANDOFF.md</text>
+    <text x="550" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">瘦身交接单 ≤80行 (-71.9%)</text>
+    <text x="550" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">dev-continuity 冷启动入口</text>
+  </g>
+  <g>
+    <rect x="536" y="216" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#5E7D92" stroke-width="1.2"/>
+    <rect x="537" y="222" width="4" height="56" rx="2" fill="#7FA3BA"/>
+    <text x="550" y="239" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">RUNBOOK.md</text>
+    <text x="550" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">非标准构建与高代价踩坑红线</text>
+    <text x="550" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">dev-continuity L3 固化</text>
+  </g>
+  <g>
+    <rect x="536" y="304" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#5E7D92" stroke-width="1.2"/>
+    <rect x="537" y="310" width="4" height="56" rx="2" fill="#7FA3BA"/>
+    <text x="550" y="327" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">EVOLUTION.md</text>
+    <text x="550" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">方案演化摘要 · Git SHA 锚点</text>
+    <text x="550" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">dev-continuity L2 追加考古</text>
+  </g>
+  <g>
+    <rect x="816" y="128" width="220" height="132" rx="9" fill="#1F1F1C" stroke="#8E6E88" stroke-width="1.2"/>
+    <rect x="817" y="134" width="4" height="120" rx="2" fill="#B291AC"/>
+    <text x="830" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">代码仓 (Git HEAD)</text>
+    <text x="830" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">第一事实源 · 冲突遵循 91.4%</text>
+    <text x="830" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">入站只读 git 核对 · L4 零税</text>
+    <text x="830" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">tag / SHA 锚定历史与实测</text>
+  </g>
+  <g>
+    <rect x="816" y="280" width="220" height="92" rx="9" fill="#1F1F1C" stroke="#8E6E88" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="830" y="303" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">硬件/版次实态 (可选)</text>
+    <text x="830" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">原理图/PCB/飞线与固件配对</text>
+    <text x="830" y="337" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">hardware-embedded-profile</text>
+  </g>
+</svg>

@@ -1,154 +1,117 @@
-# idea-domain-grounding（跨学科构思与领域建基三件套）
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+    <img alt="AI Engineering Skill Suite editorial hero banner" src="./assets/hero-light.svg" width="880">
+  </picture>
+</p>
 
-> **一句话介绍**：在动手写代码或做设计之前，让 AI 陪你把**“有点别扭的模糊念头”聊成“清晰的小方案”**，再帮你**理清涉及的专业领域、砍掉多余复杂度、对齐容易撞车的名词、顺手查清靠谱依据**，最终沉淀成一份 AI 怎么聊都不容易跑偏的 Markdown 项目说明书。
-
----
-
-## 为什么需要这一套工具？
-
-让 AI 帮忙改善一个日常问题，或者做一个跨领域小工具时，最容易遇到四个翻车现场：
-
-- **还没想清问题，AI 就开始狂给建议**：你只是觉得某个流程很别扭，AI 却立刻甩出“你可以试试以下 10 种方法”，看着都对，但一条也落不了地。
-- **点子一跨界，越聊越臃肿**：本来只想做个轻量小工具，聊着聊着 AI 顺手塞进一整套复杂专业流程，大到根本做不出来。
-- **跨行词义串台，AI 理解歪了**：同一个词（比如“状态”“评分”“节点”“规则”）在业务领域和软件开发里完全不是一回事，AI 理解偏了，后面的逻辑跟着全偏。
-- **聊久了“失忆”，还容易轻信二手消息**：前几轮定好的原则聊到后面就忘了；或者把网上的搜索摘要当成官方结论，推荐了一个实际限制很多、根本行不通的工具方案。
-
-这套三件套的目标，就是把原本一团乱麻的前期构思拆成**“先聊清 → 再建基 → 顺手核实”**三步——**先用人话在聊天里对齐、拍板，再落成精简好读的 Markdown 文档**。
+将 AI 辅助研发最易失控的四个断档——**问题不清、跨界失控、轻信二手、换窗失忆**——拆为四个可单用、可接力的轻量 Markdown Skill。需求已极明确的一次性小脚本、已知小 bug 修复或重型企业 PLM 审批**无需使用**。
 
 ---
 
-## 一张图看懂三件套怎么配合
+## 受管项目的文件与 Git 实态治理拓扑
 
-```mermaid
-flowchart LR
-    A["模糊的痛点或别扭感<br/>还没想清要做什么"] --> B["1. problem-to-idea<br/>聊清真问题，收敛出 1 个大致设想"]
-    B -- "输出极简交接卡" --> C["2. idea-domain-grounding<br/>理清领域、做减法、对齐词典并固化说明书"]
-    D["已经有个跨界小点子<br/>准备做方案或写代码"] --> C
-    C <-- "遇专业规律/工具限制<br/>自动按需触发查证" --> E["3. domain-evidence<br/>先快筛再核对一手原文，输出证据卡"]
-    C --> F["高信噪比 Markdown 项目说明书<br/>后续设计和写代码不跑偏"]
+> 下图展示一个工程经四件套治理后的**单一项目本体平面**（所有节点均为该项目的受管文件或代码/硬件真值，箭头语义统一为真实读写与约束依赖）。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/suite-topology-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/suite-topology-light.svg">
+    <img alt="Governed project single-plane file and Git dependency topology" src="./assets/suite-topology-light.svg" width="960">
+  </picture>
+</p>
+
+> **交互式拓扑图**：克隆仓库后本地浏览器双击 `docs/suite-topology-interactive.html`（公开仓开启 GitHub Pages 后可直接在线打开），支持顶部按钮按场景筛选、悬停/点击任意节点高亮上下游连线；单源清单位于 `docs/suite-topology-graph.json`。
+
+<details>
+
+<summary><strong>按场景查看预高亮子视角（GitHub 页内原生展开）</strong></summary>
+
+#### 1. 构思与领域建基（`problem-brief` → `L0` → `L1` / `decisions` → `specs`）
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/suite-topology-ideation-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/suite-topology-ideation-light.svg">
+    <img alt="Ideation and domain grounding highlighted sub-view" src="./assets/suite-topology-ideation-light.svg" width="920">
+  </picture>
+</p>
+
+#### 2. L1 取证与反转熔断（`*-evidence.md` → `L0` / `specs` / `decisions`）
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/suite-topology-evidence-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/suite-topology-evidence-light.svg">
+    <img alt="L1 evidence verification and circuit-breaker highlighted sub-view" src="./assets/suite-topology-evidence-light.svg" width="920">
+  </picture>
+</p>
+
+#### 3. 换窗冷启动与 L1–L4 演进（`L1`/`specs` → `连续性三账本` → `Git HEAD` / 硬件版次）
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/suite-topology-iteration-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/suite-topology-iteration-light.svg">
+    <img alt="Cold start and L1-L4 evolution highlighted sub-view" src="./assets/suite-topology-iteration-light.svg" width="920">
+  </picture>
+</p>
+
+</details>
+
+---
+
+## 核心机制与实证基线
+
+**改动四级归位（`dev-continuity`）**——以“外部行为、接口契约或硬件接口是否变更”为试金石：
+- **L1 触及目标/上位红线** → 熔断回流 `idea-domain-grounding` 走 diff 门控；
+- **L2 方案级设计变更** → `specs/` 删旧留新 + 追加 `EVOLUTION.md`（凭 `git show` 零损耗考古）；
+- **L3 纯实现调整** → 仅高代价踩坑记 `RUNBOOK.md`；
+- **L4 小修 bug / 调样式** → **零文档更新**，直接 `git commit`。
+
+**实测数据（见 `dev-continuity/grounding/dev-continuity-evidence.md`）**：
+- 真实跨端项目改造后 `HANDOFF.md` 由 **13.8 KB → 3.8 KB（-71.9%）**；
+- `EV-03`（320 次对照运行）：受管文档顶置“代码优先”护栏并配只读 `git` 核对，冲突时遵循代码率由 **4.2% → 91.4%**，测试通过率 **89.4% → 100%**；
+- `EV-02`（ETH Zurich）：泛泛的全仓目录概览徒增 **20%+** 推理成本，本套件明令禁止。
+
+---
+
+## 最小真实产出示例
+
+上游 `problem-to-idea` 输出 4 槽交接卡后，下游 `idea-domain-grounding` 自动吸收底线与裁剪，命中平台边界时调用 `domain-evidence` 产出 4 行可溯源证据卡：
+
+```markdown
+#### `EV-01` | 证实 | L1 | 有效·已吸纳 | 关联：`INV-01`
+- **锚点**："父仓 .gitignore 写入 app/ 并带 -c core.quotePath=false 后双仓隔离洁净" @ 本地实测 (git 2.53.0)
+- **反例/边界**：git commit --amend / rebase 会令文档中记录的旧短 SHA 失效，锚点须附轻量 tag
+- **基座建议**：[契合三检通过] -> 转正外部规律型 INV-01 (依据 EV-01)
 ```
 
-**不用每次都从第 1 步走完**，看你现在卡在哪里，直接从对应入口开始就行：
-
-| 你的现状 | 直接用哪个 Skill | 你会得到什么 |
-| :--- | :--- | :--- |
-| 只知道哪里别扭、效率低，还没想好做什么 | **`problem-to-idea`** | 聊 2～4 轮后收敛出的 **1 个大致设想**（可能是习惯、流程，也可能是工具雏形）+ 一张方便接力的交接卡 |
-| 已经有大致想法，准备动手设计或让 AI 写代码 | **`idea-domain-grounding`** | 先在聊天里做减法、拍板边界，确认后生成 **1 份精简的项目背景说明书**（项目变复杂时再按需拆分） |
-| 已有方案或备选工具，只想核实某条规律/工具到底行不行 | **`domain-evidence`** | 区分“一手原文实测”和“二手传闻”、附带反例和适用前提的 **4 行精简证据卡** |
-
-> **各自独立也能用**：
-> - `problem-to-idea` 聊出来的如果只是个人习惯或小流程调整，当场就能收尾试行；如果是跨界工具或复杂系统，可以直接把交接卡接给 `idea-domain-grounding`，不用重复交代背景。
-> - `idea-domain-grounding` 即使单独安装，遇到需要查证的内容也会按内建底线处理，不会因为缺少 `domain-evidence` 而失效。
-
 ---
 
-## 每个 Skill 具体是怎么帮你的？
+## 30 秒安装与运行/开发态隔离
 
-### 1. `problem-to-idea`：不急着给答案，先陪你把“真问题”看透
-
-> **适用场景**：比如“每天收藏很多文章却从来不看”“每次做周报都很痛苦”，隐约想改，但不知道该改习惯、改流程还是做个小工具。
-
-- **不会一上来甩“十条建议”**：在没搞清楚具体发生场景、你现在是怎么凑合应付的、以及背后哪两个诉求在打架之前，AI 绝不提前滑向写代码或列方案。
-- **单轮对话不累人（“照镜子 + 抛锚点”）**：每一轮回复只做两件事——先用更清晰的话帮你梳理刚听到的信息，再只提 **1～2 个**最关键的问题，不会像审讯一样连环追问。
-- **由你拍板方向**：问题聊透后，AI 会给出 **2～3 个差异明显的小方向**，说明各自能得到什么、要牺牲什么，由你挑出最符合自己底线的大致设想。
-
----
-
-### 2. `idea-domain-grounding`：给跨界点子做减法、对词典、建防跑偏底座
-
-> **适用场景**：比如想做“结合语音识别 + 乐器指法判断 + 练习计划的练琴助手”，或“结合教学规律 + 文本整理的备课小工具”，自己又不是每个领域的专家。
-
-- **先在聊天里对齐，你点头才生成文件**：
-  1. AI 先给出一屏左右的草案：一句话目标、做什么与**绝对不做什么**、牵涉哪些领域、建议砍掉或用现成工具绕开哪些复杂部分；
-  2. 再提出 **2～4 个关键选择题**，标出推荐项，并用一句话写清每个选项的“好处和代价”，方便你快速拍板；
-  3. 确认后再落盘成精简 Markdown，不在聊天里倾倒大段废话。
-- **分清领域主次，拒绝“硬塞复杂度”**：
-  - **核心依赖**：必须按专业规律/标准来，不能胡编；
-  - **接口级引用**：只在边界上交换数据，不展开内部机理；
-  - **黑盒降维**：明确写清用什么现成工具或简化规则绕开，以及这样做会牺牲什么，禁止 AI 擅自从零造轮子。
-- **刚开始只有 1 份文件，变复杂了才按需拆**：
-  - 起步阶段默认只产 **1 份**文档（`<project-slug>-domain-context.md`），零多余流程负担；
-  - 只有当对话变长开始遗忘规则、某个模块规则越调越细、或者改一处容易坏一片时（经你确认），才会拆成 **1 份总地图 + 按需挂载的分领域子文档**（复杂小工具还可按需懒剥离带元头的 `specs/` 工程明细与 `_index.md` 索引表，以及 `decisions.md` 技术权衡与跨切片挂起备忘；修改前自动提醒影响范围，并用只读边界用例防止改崩）。
-
----
-
-### 3. `domain-evidence`：查清事实与限制，防止 AI 拿着二手摘要瞎推荐
-
-> **适用场景**：建基座时选了某个开源库做“黑盒替代”、引用了一条专业规律，或者说明书里留了几条“待验证假设”，想确认靠不靠谱。
-
-- **先快筛、确认后再深查（不浪费时间）**：
-  - 在方案还没拍板前，只做轻量联网快筛，免得你马上就要砍掉的方案白费功夫深挖；
-  - 一旦方案确认留下、准备写入正式说明书前，才去核对**一手官方文档或原文条款**；如果核实发现原定工具根本做不到，会**立刻喊停**，带着查到的反例退回让你重新选，绝不把错误前提写进底座。
-- **四条接地气的硬底线**：
-  - **不拿搜索摘要冒充一手原文**：只看了二手综述会老实标明等级，不拿来当不可违背的硬规律；
-  - **每次必查“坑在哪”**：不只搜支持它的好话，至少查 1 次工程缺陷、版本限制或失效边界；
-  - **打不开就是存疑**：遇到付费墙、登录墙或反爬拦截会直接如实汇报“受限未核实”，绝不瞎猜成“已证伪”；
-  - **旧结论被推翻就压成一行墓碑**：不删记录、也不把过时的一大段旧内容留着干扰后续 AI 的判断。
-
----
-
-## 日常怎么对 AI 开口？（示例话术）
-
-安装好对应 Skill 后，直接用自然语言这样说就可以：
-
-- **还没想清做什么（触发 `problem-to-idea`）**：
-  > “我最近总觉得读技术文章很低效，每次收藏了都不看，想改进一下但不知道该怎么做，陪我一起理一理。”
-- **已有跨界点子，准备建底座（触发 `idea-domain-grounding`）**：
-  > “我想做一个给英语教材自动排版并生成 Anki 卡片的小工具，帮我理清涉及哪些领域、哪里可以做减法，并建一份 AI 背景基座。”
-- **已有背景文档，想核实关键工具或假设（触发 `domain-evidence`）**：
-  > “帮我核实一下这份领域基座里选的几个工具和待验证假设到底靠不靠谱，输出可溯源的证据卡。”
-
----
-
-## 什么时候不需要用它们？
-
-以下情况直接干活或用普通对话更省事：
-- **需求已经非常明确的小任务**：比如“写个脚本批量重命名文件”“修一个已知 Bug”；
-- **纯软件编码规范文档**（如 `AGENTS.md`）或**纯单一学科常规问答**（如“解释一下这个算法原理”）；
-- **重型正式商业立项、合规审计报告**，或**只想找人聊聊天吐槽、还没有具体改进想法**的场景。
-
----
-
-## 安装方式与仓库目录
-
-### 安装到你的 AI 工具
-
-> **重要提醒**：导入 AI 工具的 Skills 目录时，**只需要复制下面这 3 个“运行态文件夹”**；**不要**把 `grounding/` 和 `dev-context/`（它们是给本 Skill 作者维护迭代用的背景资料）放进运行环境，以免占用上下文或造成混淆。
-
-把以下 3 个目录复制到你所用 AI 工具的 Skills 目录中（例如 `~/.gemini/skills/` 或对应插件的 `skills/` 目录）：
-
-1. **`problem-to-idea`** ← 复制 [`problem-to-idea/skill/problem-to-idea/`](problem-to-idea/skill/problem-to-idea/)
-2. **`idea-domain-grounding`** ← 复制 [`idea-domain-grounding-bundle/runtime/`](idea-domain-grounding-bundle/runtime/)，并将其重命名为 `idea-domain-grounding/`
-3. **`domain-evidence`** ← 复制 [`domain-evidence/skill/domain-evidence/`](domain-evidence/skill/domain-evidence/)
-
-*(如果你只需要其中某一个，也可以只装对应的那一个文件夹。)*
-
-### 仓库目录一览
+仅将下方 **4 个运行态目录** 复制至 AI 工具 Skills 目录（如 `~/.gemini/skills/` 或插件 `skills/`），**切勿导入**套件作者迭代用的 `grounding/` 与 `dev-context/`：
 
 ```text
-.
-├── README.md
-├── problem-to-idea/                                      # 1. 上游：从模糊痛点聊出大致设想
-│   ├── skill/problem-to-idea/
-│   │   └── SKILL.md                                      # [运行态] 安装用
-│   └── grounding/
-│       └── problem-to-idea-domain-context.md             # [开发态] 本 Skill 自身的设计底座
-├── idea-domain-grounding-bundle/                         # 2. 核心：领域识别、减法降维与说明书固化
-│   ├── README.md                                         # 归档包使用说明
-│   ├── runtime/                                          # [运行态] 安装用（导入时建议重命名为 idea-domain-grounding）
-│   │   ├── SKILL.md
-│   │   └── references/
-│   │       └── deepening-guide.md                        # 复杂项目拆分总地图/子文档、L2 specs 索引与决策账本的按需指引
-│   └── dev-context/                                      # [开发态] 本 Skill 自身的设计底座与证据账本
-│       ├── idea-domain-grounding-map.md
-│       ├── idea-domain-grounding-domain-context-contract.md
-│       ├── idea-domain-grounding-domain-requirements-cia.md
-│       ├── idea-domain-grounding-domain-skill-engineering.md
-│       └── idea-domain-grounding-evidence.md
-└── domain-evidence/                                      # 3. 旁路：定向查证与证据记录
-    ├── skill/domain-evidence/
-    │   └── SKILL.md                                      # [运行态] 安装用
-    └── grounding/                                        # [开发态] 本 Skill 自身的设计底座与证据账本
-        ├── domain-evidence-domain-context.md
-        └── domain-evidence-evidence.md
+运行态目录（导入 AI Skills）                        开发态基座（仅作参考，勿导入）
+├── problem-to-idea/skill/problem-to-idea/         ├── problem-to-idea/grounding/
+├── idea-domain-grounding-bundle/runtime/          ├── idea-domain-grounding-bundle/dev-context/
+│   └─ 导入后重命名为 idea-domain-grounding/       │
+├── domain-evidence/skill/domain-evidence/         ├── domain-evidence/grounding/
+└── dev-continuity/skill/dev-continuity/           └── dev-continuity/grounding/
 ```
+
+<details>
+
+<summary><strong>按现状速查：单点切入话术表</strong></summary>
+
+| 现状 | 调用 Skill | 直接复制话术 |
+| :--- | :--- | :--- |
+| 痛点模糊，未想清做什么 | `problem-to-idea` | `XX 流程很别扭但没思路，用 problem-to-idea 陪我挖清真问题。` |
+| 已有跨界设想，准备设计 | `idea-domain-grounding` | `我要做 XX，用 idea-domain-grounding 识别领域、做减法并建基座。` |
+| 拿不准工具限制或客观规律 | `domain-evidence` | `用 domain-evidence 核实当前基座的黑盒限制与待验证假设，出 EV 卡。` |
+| 迭代演化或跨窗口交接 | `dev-continuity` | `按 dev-continuity 只读核对 Git 仓库，更新快照/EVOLUTION 或生成 HANDOFF。` |
+
+</details>
