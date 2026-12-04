@@ -12,6 +12,8 @@
 | `EV-04` | `INV-05` / `ACT-03` / `T-10` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 只读块未联动致腐化，局部 diff 缺全文存盲区 |
 | `EV-05` | `ACT-01` / `ACT-02` / `SPEC-xx` | 证实 | **L1**（一手指南+论文） | 有效·已吸纳 | 轻量指针与笔记有效，但禁无用途“盲引用” |
 | `EV-06` | `T-09` / `SPEC-xx` / `DEC-xx` | 证实 | **L1**（一手论文） | 有效·已吸纳 | 过期文档90.1%压倒代码，需冲突防盲从护栏 |
+| `EV-07` | `INV-02` / `INV-03` / `ACT-REQ-02` / `ACT-REQ-04` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 抽象选项与过早硬阈值致体验类项目三轮大返工 |
+| `EV-08` | `INV-04` / `INV-05` / `ACT-02` / `ACT-03` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 纯格式核验与3500硬切致跨轮母体审美静默回归 |
 
 ## 证据卡片记录
 
@@ -44,5 +46,15 @@
 - **锚点**：`"Without the sentence, 90.1% of the agents' choices followed the stale file. Claude Code pointed out the conflict in 79 of 80 runs and still followed the file. Codex CLI rewrote the existing code to match the file in 20 of 80 runs, and the project's own tests then failed in 17 of them."` 机理：`"the instruction file reaches the model as an instruction and the code as tool output, which models are trained to rank lower."` @ `https://arxiv.org/abs/2610.30571` 及 `https://arxiv.org/html/2610.30571v1`（语境：Xu & Wu，2026-10-22 v1，40 个 Python 项目 × Claude Code/Codex CLI 单次无人值守任务实测）
 - **反例/边界**：论文的纠偏单句（冲突时遵循现有代码并上报）使遵循代码率从 4.2% 升至 91.4%、测试通过率从 89.4% 升至 100%，但仅适用“文档已过时、现有代码为准”单向场景；若团队有意用新规范覆盖旧代码则语义相反，且即使加该句仍有 ~8.6% 残留盲从。
 - **基座建议**：`[契合三检：语境符W（代码仓与 Spec/DEC 并存） / 代价不撞Non-Goals（纯 Markdown 1 句话护栏） / 粒度直接遵循]` -> 建议在 `deepening-guide.md` 的 L2 `SPEC-xx`/`specs/_index.md` 与 `decisions.md` 头部增补**冲突防盲从护栏**（实现路径/代码细节以现行仓库核实，冲突时严禁盲按过期 Spec/DEC 强改回旧代码，须停手上报由用户裁决；同时与上位领域 `INV` 红线区隔），并将“对应源码路径”降级为**模块/目录级锚点**以减少重构漂移。（已落地：`context-contract` L1、`deepening-guide.md`）
+
+#### `EV-07` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 2026-12-04 | 关联：`INV-02`, `INV-03`, `ACT-REQ-02`, `ACT-REQ-04`
+- **锚点**：`visual-readme-skill` 实战（会话 `6c9cc533`，499 步完整日志）中，阶段一在纯抽象选项下获用户连续 `A A A A` / `A A` / `A A A` 盖章，但因放行“有外壳无质量内核”的伪清晰设想、漏掉写作语篇与拓扑含金量域，且将经验数字（`≤7 节点` / `≤1 色` → `8–16 节点`）拍成无条件 `INV`，导致 v1→v2→v3→v4 三轮大返工 @ `brain/6c9cc533-fa39-4758-a0f3-d84a9d151b6b/.system_generated/logs/transcript.jsonl`（语境：2026-12-04 高主观审美/表达型工具本地实战）
+- **反例/边界**：仅针对“视觉/写作/信息密度/交互体验”等隐性知识密集型项目显著；对纯协议/算法类客观硬规格项目，抽象架构选项仍可直接收敛，不应强行插做样板制造流程税。
+- **基座建议**：`[契合三检：语境符W（通用大模型对齐隐性需求） / 代价不撞Non-Goals（仅阶段一轻量微标本与可选分流） / 粒度直接遵循]` -> 修订 L0 `INV-02`/`INV-03` 与 `requirements-cia` L1：增补伪清晰设想拦截、价值维度反查、体验题 3–5 行微标本与纯品味去 `(推荐)`、Spike-First 可选分流及反经验魔法数字红线。（落地锚点：L0 `INV-02`/`INV-03`、`requirements-cia` L1）
+
+#### `EV-08` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 2026-12-04 | 关联：`INV-04`, `INV-05`, `ACT-02`, `ACT-03`
+- **锚点**：同会话 `6c9cc533` v3 升格 L0/L1 时（第 338–352 步），独立只读核验首轮因 L0 达 3,549 字（仅超 3,500 硬限 49 字）判 `FAIL`，二次压缩后 6/6 `PASS`；但 L1 禁实现细节叠加有损压缩且核验仅查静态格式，致此前已确认的暖纸编辑部母体、陶土/鼠尾草大地色与首屏 Hero 在落地时被亮色 Tailwind 截图静默覆盖 @ `brain/6c9cc533-fa39-4758-a0f3-d84a9d151b6b/.system_generated/logs/transcript.jsonl`（语境：2026-12-04 深化期 L0/L1 升格与跨轮迭代实测）
+- **反例/边界**：放松字数若不设硬上限会重新滑向 `EV-01` 单行膨胀与 `EV-03` 上下文退化；须保留硬上限（4,000 字）与单条 ≤150 字可读性红线，并将防回归锚定在只读 `GC` 高层母体特征而非把色号/代码塞回 L1。
+- **基座建议**：`[契合三检：语境符W（深化期多轮修订防漂移） / 代价不撞Non-Goals（纯 Markdown 核验口径升级） / 粒度直接遵循]` -> 修订 L0 `INV-04`/`INV-05` 与 `context-contract` L1：L0/L1 改为 3,500 软提醒 / 4,000 硬拦截；已确认母体不可退让特征入只读 `GC`；独立只读核验首列 **P0 跨轮非回归语义审**。（落地锚点：L0 `INV-04`/`INV-05`、`context-contract` L1）
 
 > **底线重申**: 禁止以搜索综述冒充 `L1`、禁止将循环转述算独立印证、禁止把不可达误判为 `证伪`、禁止保留已失效旧卡正文造成模型串扰（推翻必压为 1 行墓碑），禁止越界修改基座正文。

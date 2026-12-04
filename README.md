@@ -75,6 +75,21 @@
 - `EV-03`（320 次对照运行）：受管文档顶置“代码优先”护栏并配只读 `git` 核对，冲突时遵循代码率由 **4.2% → 91.4%**，测试通过率 **89.4% → 100%**；
 - `EV-02`（ETH Zurich）：泛泛的全仓目录概览徒增 **20%+** 推理成本，本套件明令禁止。
 
+**用 `L1` 真实反例驱动自身演进（Dogfooding Evidence）**：本套件自身的每一次规则升级均由实战翻车日志证伪旧约定并沉淀为可溯源 `EV-xx` 证据卡（完整账本见 [`idea-domain-grounding-evidence.md`](idea-domain-grounding-bundle/dev-context/idea-domain-grounding-evidence.md)），而非拍脑袋堆砌提示词。
+
+<details>
+
+<summary><strong>查看 4 次关键真实反例与机制演进（<code>EV-01</code> / <code>EV-04</code> / <code>EV-07</code> / <code>EV-08</code>）</strong></summary>
+
+| 证据卡 | 实战暴露的失效现象（证伪旧规则） | 催生的硬化机制 |
+| :--- | :--- | :--- |
+| `EV-01` | 仅限行数上限诱发中文单行硬塞 483 字长墙（古德哈特效应） | 升级为「行数 + 字数」双维注意力预算与单条 `≤150` 字红线 |
+| `EV-04` | 新增 `IF-05` 后 3 份 L1 只读块全漏同步，且局部 diff 核验漏检全文退化 | `T-09` 新增只读块同步检查，独立核验改喂 `L0 + 完整 L1 + diff` |
+| `EV-07` | 创意/审美类任务在抽象推荐选项下连续盖章，却因漏写作域与硬拍 `≤7 节点` 引发三轮大返工 | 新增伪清晰拦截、感知价值维反查、3–5 行微标本、纯品味去推荐、Spike-First 与反魔法数字红线 |
+| `EV-08` | 深化期升格因超 49 字触发有损压缩，纯格式核验全 `PASS` 却静默丢弃既有视觉母体与 Hero | 字数改 `3,500` 软提醒 / `4,000` 硬拦截，母体特征入只读 `GC`，核验首列 **P0 跨轮非回归语义审** |
+
+</details>
+
 ---
 
 ## 最小真实产出示例
@@ -92,15 +107,27 @@
 
 ## 30 秒安装与运行/开发态隔离
 
-仅将下方 **4 个运行态目录** 复制至 AI 工具 Skills 目录（如 `~/.gemini/skills/` 或插件 `skills/`），**切勿导入**套件作者迭代用的 `grounding/` 与 `dev-context/`：
+仓库根目录已按标准 `skills/` 布局收口唯一运行态分发源（同时提供根目录 `plugin.json` 支持插件直装）：
+
+```bash
+# 方式 1 · 通过 skills CLI 一键安装（支持 Claude Code / Codex / Cursor / Gemini CLI 等）
+npx skills add iris774455/idea-domain-grounding-skill
+
+# 查看列表或按需单装任意 1 个 Skill
+npx skills add iris774455/idea-domain-grounding-skill --list
+npx skills add iris774455/idea-domain-grounding-skill --skill idea-domain-grounding
+```
+
+**方式 2 · 手动 / 插件目录直装**：直接复制根目录 [`skills/`](skills/) 下的目标技能目录至 AI 工具 Skills 目录（如 `~/.gemini/skills/` 或 `.claude/skills/`），或整包以 `plugin.json` + `skills/` 导入插件目录；**切勿**将下方开发态基座混入运行态 `skills/`：
 
 ```text
-运行态目录（导入 AI Skills）                        开发态基座（仅作参考，勿导入）
-├── problem-to-idea/skill/problem-to-idea/         ├── problem-to-idea/grounding/
-├── idea-domain-grounding-bundle/runtime/          ├── idea-domain-grounding-bundle/dev-context/
-│   └─ 导入后重命名为 idea-domain-grounding/       │
-├── domain-evidence/skill/domain-evidence/         ├── domain-evidence/grounding/
-└── dev-continuity/skill/dev-continuity/           └── dev-continuity/grounding/
+运行态唯一分发源（根目录 skills/）                  开发态基座（套件作者自迭代实证，勿导入）
+├── skills/problem-to-idea/                        ├── problem-to-idea/grounding/
+├── skills/idea-domain-grounding/                  ├── idea-domain-grounding-bundle/dev-context/
+│   └── references/deepening-guide.md              │   ├── *-map.md / *-domain-*.md
+├── skills/domain-evidence/                        │   └── *-evidence.md / *-decisions.md
+└── skills/dev-continuity/                         ├── domain-evidence/grounding/
+    └── references/hardware-embedded-profile.md    └── dev-continuity/grounding/
 ```
 
 <details>
