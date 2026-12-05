@@ -1,7 +1,7 @@
 {
   "name": "idea-domain-grounding",
-  "description": "从模糊改进点到跨学科落地的四件套研发构思与连续性套件：problem-to-idea（对话深化认识与设想成形）+ idea-domain-grounding（领域识别、降维与 AI 上下文基座固化，含伪清晰拦截/微标本/Spike-First 与 P0 非回归核验）+ domain-evidence（专职定向查证与 EV-xx 结构化证据记录）+ dev-continuity（落地迭代期的现行设计快照、Git 方案演化摘要、工程踩坑固化与跨窗口无缝交接，支持硬件/嵌入式条件叠加）。",
-  "version": "1.4.0",
+  "description": "从模糊改进点到跨学科落地的四件套研发构思与连续性套件：problem-to-idea（对话深化认识与设想成形）+ idea-domain-grounding（领域识别、降维与 AI 上下文基座固化，含伪清晰拦截/微标本/Spike-First 与 P0 非回归核验）+ domain-evidence（主服务建基定向查证与 EV-xx 证据记录，兼接专业工程非 Git 受控项定制）+ dev-continuity（落地迭代期的现行设计快照、Git 方案演化摘要、工程踩坑固化与跨窗口无缝交接，采用通用/专业双分区与 RUNBOOK 第 0 节受控项契约）。",
+  "version": "1.5.0",
   "suggestedPrompts": [
     "我日常有个一直觉得别扭想改进的点，但还没想清该怎么做，陪我一起深挖一下",
     "我已经有了一个跨领域小工具的大致设想，帮我理清涉及的专业领域、做降维并建 AI 上下文基座",

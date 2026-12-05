@@ -22,8 +22,6 @@
   </picture>
 </p>
 
-> **交互式拓扑图**：克隆仓库后本地浏览器双击 `docs/suite-topology-interactive.html`（公开仓开启 GitHub Pages 后可直接在线打开），支持顶部按钮按场景筛选、悬停/点击任意节点高亮上下游连线；单源清单位于 `docs/suite-topology-graph.json`。
-
 <details>
 
 <summary><strong>按场景查看预高亮子视角（GitHub 页内原生展开）</strong></summary>
@@ -64,11 +62,12 @@
 
 ## 核心机制与实证基线
 
-**改动四级归位（`dev-continuity`）**——以“外部行为、接口契约或硬件接口是否变更”为试金石：
+**改动四级归位（`dev-continuity`）**——以“外部行为、接口契约或受控非 Git 外部态是否变更”为试金石：
 - **L1 触及目标/上位红线** → 熔断回流 `idea-domain-grounding` 走 diff 门控；
-- **L2 方案级设计变更** → `specs/` 删旧留新 + 追加 `EVOLUTION.md`（凭 `git show` 零损耗考古）；
-- **L3 纯实现调整** → 仅高代价踩坑记 `RUNBOOK.md`；
+- **L2 方案级/专业契约级变更** → `specs/` 删旧留新 + 追加 `EVOLUTION.md`（凭 `git show` 零损耗考古）；
+- **L3 纯实现调整 / 高代价专业踩坑** → 仅高代价踩坑、标定与负结果记 `RUNBOOK.md`；
 - **L4 小修 bug / 调样式** → **零文档更新**，直接 `git commit`。
+- **多学科双分区扩展**：四载体分为「通用核心区 + 可选专业扩展区」（纯软件零展开）；专业工程项目（嵌入式硬件、机器学习实验、机械 CAD/仿真等）首次初始化或生命周期跃迁时，可按需调用 `domain-evidence` 裁剪 3–6 个非 Git 受控项冻结锁入 `RUNBOOK.md` 第 0 节（支持无 `domain-evidence` 单装降级）。
 
 **实测数据（见 `dev-continuity/grounding/dev-continuity-evidence.md`）**：
 - 真实跨端项目改造后 `HANDOFF.md` 由 **13.8 KB → 3.8 KB（-71.9%）**；
@@ -107,27 +106,18 @@
 
 ## 30 秒安装与运行/开发态隔离
 
-仓库根目录已按标准 `skills/` 布局收口唯一运行态分发源（同时提供根目录 `plugin.json` 支持插件直装）：
+每个技能模块均采用**运行态与开发态同目录隔离**结构，方便大模型在迭代与二次开发时就近挂载对应基座；安装时按需将下方左侧的运行态目录复制到 AI 工具 Skills 目录（如 `~/.gemini/skills/` 或 `.claude/skills/`；其中 `idea-domain-grounding-bundle/runtime/` 复制后重命名为 `idea-domain-grounding/`，根目录亦提供 [`plugin.json`](plugin.json) 供插件封装参考）。
 
-```bash
-# 方式 1 · 通过 skills CLI 一键安装（支持 Claude Code / Codex / Cursor / Gemini CLI 等）
-npx skills add iris774455/idea-domain-grounding-skill
-
-# 查看列表或按需单装任意 1 个 Skill
-npx skills add iris774455/idea-domain-grounding-skill --list
-npx skills add iris774455/idea-domain-grounding-skill --skill idea-domain-grounding
-```
-
-**方式 2 · 手动 / 插件目录直装**：直接复制根目录 [`skills/`](skills/) 下的目标技能目录至 AI 工具 Skills 目录（如 `~/.gemini/skills/` 或 `.claude/skills/`），或整包以 `plugin.json` + `skills/` 导入插件目录；**切勿**将下方开发态基座混入运行态 `skills/`：
+**使用提示**：部署安装时**切勿**将下方开发态基座混入运行态 `skills/`；**同时欢迎直接使用各模块下的开发态基座文件（`grounding/` / `dev-context/`）接续开发与二次定制**：
 
 ```text
-运行态唯一分发源（根目录 skills/）                  开发态基座（套件作者自迭代实证，勿导入）
-├── skills/problem-to-idea/                        ├── problem-to-idea/grounding/
-├── skills/idea-domain-grounding/                  ├── idea-domain-grounding-bundle/dev-context/
-│   └── references/deepening-guide.md              │   ├── *-map.md / *-domain-*.md
-├── skills/domain-evidence/                        │   └── *-evidence.md / *-decisions.md
-└── skills/dev-continuity/                         ├── domain-evidence/grounding/
-    └── references/hardware-embedded-profile.md    └── dev-continuity/grounding/
+运行态目录（仅导入这些）                               开发态基座（勿导入运行态，欢迎使用基座文件接续开发）
+├── problem-to-idea/skill/problem-to-idea/           ├── problem-to-idea/grounding/
+├── idea-domain-grounding-bundle/runtime/            ├── idea-domain-grounding-bundle/dev-context/
+│   ├── SKILL.md                                     │   ├── *-map.md / *-domain-*.md
+│   └── references/deepening-guide.md                │   └── *-evidence.md / *-decisions.md
+├── domain-evidence/skill/domain-evidence/           ├── domain-evidence/grounding/
+└── dev-continuity/skill/dev-continuity/             └── dev-continuity/grounding/
 ```
 
 <details>
