@@ -9,11 +9,13 @@
 | `EV-01` | `INV-04` / `ACT-02` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 纯行数上限诱发中文单行压缩，已改双维预算 |
 | `EV-02` | `IF-04` / `INV-07` / `IF-05` | 证实 | **L1**（一手规范） | 有效·已吸纳 | 官方限 500 行且 <5000 tokens，禁跨 skill 父路径 |
 | `EV-03` | `INV-04` / `INV-06` / `ACT-01` | 证实 | **L1**（一手摘要） | 有效·已吸纳 | 静态综述上下文增成本 >20%；仅留非标准硬约束 |
-| `EV-04` | `INV-05` / `ACT-03` / `T-10` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 只读块未联动致腐化，局部 diff 缺全文存盲区 |
-| `EV-05` | `ACT-01` / `ACT-02` / `SPEC-xx` | 证实 | **L1**（一手指南+论文） | 有效·已吸纳 | 轻量指针与笔记有效，但禁无用途“盲引用” |
-| `EV-06` | `T-09` / `SPEC-xx` / `DEC-xx` | 证实 | **L1**（一手论文） | 有效·已吸纳 | 过期文档90.1%压倒代码，需冲突防盲从护栏 |
+| `EV-04` | `INV-05` / `ACT-03` / `T-10` / `IF-05` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 只读块未联动致腐化，局部 diff 缺全文存盲区 |
+| `EV-05` | `ACT-01` / `ACT-02` / `SPEC-xx` / `DEC-xx` | 证实 | **L1**（一手指南+论文） | 有效·已吸纳 | 轻量指针与笔记有效，但禁无用途“盲引用” |
+| `EV-06` | `T-09` / `SPEC-xx` / `DEC-xx` / `ACT-01` | 证实 | **L1**（一手论文） | 有效·已吸纳 | 过期文档90.1%压倒代码，需冲突防盲从护栏 |
 | `EV-07` | `INV-02` / `INV-03` / `ACT-REQ-02` / `ACT-REQ-04` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 抽象选项与过早硬阈值致体验类项目三轮大返工 |
 | `EV-08` | `INV-04` / `INV-05` / `ACT-02` / `ACT-03` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 纯格式核验与3500硬切致跨轮母体审美静默回归 |
+| `EV-09` | `W` / `IF-03` / `IF-04` / `IF-05` / `INV-05` / `ACT-03` / `ACT-04` / `ACT-REQ-03` / `ACT-SKL-01` / `ACT-SKL-03` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 漏传参数、占位标签与主控拟题审查致跨模型契约漏检 |
+| `EV-10` | `IF-05` / `INV-04` / `ACT-REQ-01` | 证伪 | **L1**（真实实测） | 有效·已吸纳 | 探索期早升L0/L1且裸跑合成实验致交付形态脱节与升维受限 |
 
 ## 证据卡片记录
 
@@ -23,7 +25,7 @@
 - **基座建议**：升级为行数 + 字数双维预算（L0 ≤100 行且 ≤3,500 字；L1 ≤80 行且 ≤3,500 字；单条/单元格避免 >150 字）。（已落地：L0 `INV-04`、`context-contract` L1、`deepening-guide.md`）
 
 #### `EV-02` | 证实 | **L1**（一手规范） | 有效·已吸纳 | 2026-11-29 | 关联：`IF-04`, `INV-07`, `IF-05`
-- **锚点**：`"Instructions (< 5000 tokens recommended)"` / `"Keep your main SKILL.md under 500 lines"` / `"When referencing other files in your skill, use relative paths from the skill root"` / `"Keep file references one level deep from SKILL.md"` @ `https://agentskills.io/specification`（语境：LF Projects Agent Skills Specification，页面未标版本，2026-11-29 实核）
+- **锚点**：`"Instructions (< 5000 tokens recommended)"` / `"Keep your main SKILL.md under 500 lines"` / `"Keep file references one level deep from SKILL.md"` / `"scripts/ Contains executable code that agents can run. Scripts should: Be self-contained or clearly document dependencies / Include helpful error messages / Handle edge cases gracefully"` @ `https://agentskills.io/specification`（语境：LF Projects Agent Skills Specification，2026-08-04 修订，2026-12-13 复核）
 - **反例/边界**：中文 8,360 字已逼近 5,000 tokens 推荐上限；硬写跨目录 `../domain-evidence/SKILL.md` 违背 skill 根目录相对路径口径，单装时直接断链。
 - **基座建议**：在 `INV-07` 补齐 token/字数预算并将深化期模板拆入 `references/deepening-guide.md`；跨技能改按名称调用并提供独立安装降级底线。（已落地：L0 `INV-07`、`skill-engineering` L1、`runtime/SKILL.md` 与 `references/deepening-guide.md`）
 
@@ -56,5 +58,15 @@
 - **锚点**：同会话 `6c9cc533` v3 升格 L0/L1 时（第 338–352 步），独立只读核验首轮因 L0 达 3,549 字（仅超 3,500 硬限 49 字）判 `FAIL`，二次压缩后 6/6 `PASS`；但 L1 禁实现细节叠加有损压缩且核验仅查静态格式，致此前已确认的暖纸编辑部母体、陶土/鼠尾草大地色与首屏 Hero 在落地时被亮色 Tailwind 截图静默覆盖 @ `brain/6c9cc533-fa39-4758-a0f3-d84a9d151b6b/.system_generated/logs/transcript.jsonl`（语境：2026-12-04 深化期 L0/L1 升格与跨轮迭代实测）
 - **反例/边界**：放松字数若不设硬上限会重新滑向 `EV-01` 单行膨胀与 `EV-03` 上下文退化；须保留硬上限（4,000 字）与单条 ≤150 字可读性红线，并将防回归锚定在只读 `GC` 高层母体特征而非把色号/代码塞回 L1。
 - **基座建议**：`[契合三检：语境符W（深化期多轮修订防漂移） / 代价不撞Non-Goals（纯 Markdown 核验口径升级） / 粒度直接遵循]` -> 修订 L0 `INV-04`/`INV-05` 与 `context-contract` L1：L0/L1 改为 3,500 软提醒 / 4,000 硬拦截；已确认母体不可退让特征入只读 `GC`；独立只读核验首列 **P0 跨轮非回归语义审**。（落地锚点：L0 `INV-04`/`INV-05`、`context-contract` L1）
+
+#### `EV-09` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 2026-12-13 | 关联：`W`, `IF-03`, `IF-04`, `IF-05`, `INV-05`, `ACT-03`, `ACT-04`, `ACT-REQ-03`, `ACT-SKL-01`, `ACT-SKL-03`
+- **锚点**：`collaborative-thinking` 深化期实测（`thread 0bba1731`）暴露 4 处失效：① `context-contract` L1 定 `3–5 条 GC` 但 `deepening-guide.md:71` 漏传数量约束；② `domain-evidence/SKILL.md:48` 固定三检标签被原样照抄 6 次且 `IF` 写成业务路由；③ `INV-04` 在 L1 无任何 `ACT` 承接、`EV-06` 索引漏标 L0 `W`；④ 主代理自拟审查提纲致 3 轮只读审查继承盲区并将局部通过报为全面通过 @ `idea-domain-grounding-bundle/runtime/references/deepening-guide.md:71`、`domain-evidence/skill/domain-evidence/SKILL.md:48` 与 `thread 0bba1731`（语境：2026-12-12 跨模型 GPT 消费本套件深化期规范实测）
+- **反例/边界**：纯 Markdown 硬化无法像静态脚本那样 100% 杜绝机械项漏检，但贸然引入校验脚本与多份平行参考文件会突破 `Non-Goals`/`INV-06` 并制造双真相源漂移（见 `EV-02`/`EV-03`）；需先以四维独立核验与模板防照抄闭环验证，留待后续再评脚本。
+- **基座建议**：`[契合三检：语境=跨模型消费纯 Markdown 规范易生占位照抄与审查共谋，符W / 代价=零新增脚本与平行参考文件，不撞Non-Goals与底线 / 粒度=直接将四维独立、覆盖链与防照抄槽位写入现有基座与模板]` -> 升级 `INV-05`/`ACT-03` 为四维独立核验（增“验收范围独立”直读规范基线 + 分维验收单含 `UNVERIFIED`）；补 `INV→ACT/待承接→GC` 与 `EV` 双向覆盖链；`ACT-SKL-03` 增 `dev→runtime` 硬参数回对；改模板占位符为 `<具体判断>` 防照抄。（已落地：L0 `W`/`IF-03`/`IF-04`/`INV-05`、3 份 L1、`deepening-guide.md`、`SKILL.md`、`domain-evidence/SKILL.md` 及依 `DEC-04` 落地 `runtime/scripts/validate_grounding.py`）
+
+#### `EV-10` | 证伪 | **L1**（真实实测） | 有效·已吸纳 | 2026-12-13 | 关联：`IF-05`, `INV-04`, `ACT-REQ-01`
+- **锚点**：`collaborative-thinking` 实战（线程 `9e258cf2`）在交付载体（纯 Skill 对话流 vs 独立 UI）未定、关键宿主假设（`PEND-03` 跨提供方隔离）未实测前即升格 3 份 L1，且 4 轮深化实验均围绕 160 字 `x²=x` 合成微实验、对同类开源项目搜索 0 次，导致交互 L1 写出纯 Skill 无法承载的 Web 控件且防回归治理压制跨领域升维 @ `collaborative-thinking/grounding/` 及 `thread 9e258cf2`（语境：2026-12-12 GPT 消费本套件探索期设想升格深化期实测）
+- **反例/边界**：对交付载体清晰、核心机制成熟的工程工具项目，`TRG-01..03` 正常触发升格仍有效；问题在于将探索期未定载体/未过真实 Spike 的设想过早锁入 L0/L1 防回归治理，并允许裸跑合成微实验替代同类项目先验扫描。
+- **基座建议**：`[契合三检：语境=前沿/创意探索期设想易被深化期防回归治理早锁且滑向合成玩具实验，符W / 代价=仅增升格前置闸门与取证双轨约束，零新增文件不撞Non-Goals / 粒度=直接合入L0 INV-04、requirements-cia L1与运行态SKILL/deepening-guide]` -> 为 L0/L1 升格补入前置闸门（先对齐交付载体并过关键宿主/机制最小真实 Spike，探索期优先 `Spike-First`）；同步 `IF-05` 双轨取证（② `W→S` 先外后内项目+研究双源，禁合成微实验充通用 `L1 证实`）。（已落地：L0 `INV-04`、`requirements-cia` L1、`runtime/SKILL.md`、`runtime/references/deepening-guide.md`）
 
 > **底线重申**: 禁止以搜索综述冒充 `L1`、禁止将循环转述算独立印证、禁止把不可达误判为 `证伪`、禁止保留已失效旧卡正文造成模型串扰（推翻必压为 1 行墓碑），禁止越界修改基座正文。

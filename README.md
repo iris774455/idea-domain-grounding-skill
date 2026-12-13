@@ -115,7 +115,8 @@
 ├── problem-to-idea/skill/problem-to-idea/           ├── problem-to-idea/grounding/
 ├── idea-domain-grounding-bundle/runtime/            ├── idea-domain-grounding-bundle/dev-context/
 │   ├── SKILL.md                                     │   ├── *-map.md / *-domain-*.md
-│   └── references/deepening-guide.md                │   └── *-evidence.md / *-decisions.md
+│   ├── references/deepening-guide.md                │   └── *-evidence.md / *-decisions.md
+│   └── scripts/validate_grounding.py
 ├── domain-evidence/skill/domain-evidence/           ├── domain-evidence/grounding/
 └── dev-continuity/skill/dev-continuity/             └── dev-continuity/grounding/
 ```

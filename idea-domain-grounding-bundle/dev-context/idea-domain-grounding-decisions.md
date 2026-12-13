@@ -8,6 +8,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `DEC-01` | L0/L1 字数预算改为 **3,500 软提醒 / 4,000 硬拦截**，独立只读核验增设 **P0 跨轮非回归语义审**，已确认母体特征入只读 `GC` | 继续死守 3,500 硬截断或彻底取消字数上限 | 避免为抠几十个字强行有损压缩并放行静默审美回归（`EV-08`），同时以 4,000 硬上限守住 `EV-01`/`EV-03` 注意力纪律 | 若后续 L0/L1 频繁逼近 4,000 字且发生漏读时重审 / 有效 |
 | `DEC-02` | 阶段一增设伪清晰拦截、价值维度反查、体验题 3–5 行微标本、纯品味去 `(推荐)`、Spike-First 可选分流与反经验魔法数字红线 | 保持纯抽象选项 + 全题标 `(推荐)`，或强制所有项目一律先做原型 | 解决高主观体验/表达类项目“文档盖章、成品退货”痛点（`EV-07`），同时保持客观协议/算法类项目零额外流程税 | 若微标本导致阶段一普遍超两屏造成阅读疲劳时重审 / 有效 |
+| `DEC-03` | `[Superseded by DEC-04]` 原定纯 Markdown 兜底全部核验，实测大模型肉眼查字数/索引耗时且易漏，改为“零依赖单脚本 + 只读模型语义审” | — | — | `[Superseded by DEC-04]` |
+| `DEC-04` | 确定性机械检查交单文件零依赖 Python 脚本 `runtime/scripts/validate_grounding.py`（兼支 `--skill-root`）；独立只读模型仅专攻 P0 跨轮非回归与语义质量审；无 Python 自动降级纯 Markdown | 全交大模型肉眼核查机械项，或引入重型 CI / PyYAML / 多份平行 `references/` 与回归测试框架 | 砍掉 ~70% 模型机械审查负担并达确定性 0 漏检，同时符合 `EV-02` 官方 `scripts/` 规范且保持零外部依赖与单装可用 | 若脚本维护成本超过收益或与规范频繁脱节时重审 / 有效 |
 
 ## 2. 跨切片挂起队列（PEND-xx）
 
@@ -16,3 +18,8 @@
 | `PEND-01` | `DEC-02` 修订 `requirements-cia` L1 | `runtime/SKILL.md`（经 `skill-engineering` L1） | 以等量瘦身置换同步 P0+P1 新规（伪清晰拦截、价值维反查、微标本/去推荐、Spike-First、反魔法数字），严守 ≤6,000 字 | 已完成 (2026-12-04) |
 | `PEND-02` | `DEC-01` 修订 `context-contract` L1 | `runtime/references/deepening-guide.md`（经 `skill-engineering` L1） | 以等量瘦身置换同步 P2 新规（3,500 软/4,000 硬双线、母体特征入 `GC`、P0 跨轮非回归语义审），守 ≤6,000 字软预算 | 已完成 (2026-12-04) |
 | `PEND-03` | `DEC-02` 上下游入口联动 | `problem-to-idea/skill/problem-to-idea/SKILL.md` | 入口分流补 1 句：仅有产物外壳 + 高主观体验词而无反例/样板时不算已清晰，留 `problem-to-idea` 做 1 轮反例锚定 | 已完成 (2026-12-04) |
+| `PEND-04` | `DEC-03` / `EV-09` | `idea-domain-grounding-domain-context-contract.md` | 升级 `ACT-03` 为四维独立核验（增验收范围独立直读规范基线）与分维验收单（含 `UNVERIFIED`），同步 `GC-CC-03` | 已完成 (2026-12-13) |
+| `PEND-05` | `DEC-03` / `EV-09` | `idea-domain-grounding-domain-requirements-cia.md` | 增补 `INV→ACT/待承接→GC` 跨层覆盖链与 `EV` 索引双向覆全检查，同步 `GC-REQ-04` | 已完成 (2026-12-13) |
+| `PEND-06` | `DEC-03` / `EV-09` | `idea-domain-grounding-domain-skill-engineering.md`、`runtime/SKILL.md` 及 `runtime/references/deepening-guide.md` | `ACT-SKL-01/03` 增 `dev→runtime` 硬参数回对与 `<填槽>` 防照抄；等量瘦身同步 `SKILL.md`（禁照抄三检）与 `deepening-guide.md`（补 `GC 3–5 条`、`T` 排歧/`IF` 映射槽、覆盖链、四维核验与分维验收单） | 已完成 (2026-12-13) |
+| `PEND-07` | `DEC-03` / `EV-09` 跨技能联动 | `domain-evidence/skill/domain-evidence/SKILL.md`（及 `domain-evidence-domain-context.md`） | 修订第 48 行三检模板为显式 `<具体判断>` 填槽并明令禁照抄占位标签 | 已完成 (2026-12-13) |
+| `PEND-08` | `DEC-04` 机械/语义核验解耦 | L0、`context-contract`、`skill-engineering`、`deepening-guide.md` 及 `runtime/scripts/validate_grounding.py` | 收窄 `Non-Goals` 允零依赖可选单脚本，落地双模式校验脚本并在文档同步先脚本后语义审与无 Python 降级口径 | 已完成 (2026-12-13) |
