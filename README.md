@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-将 AI 辅助研发最易失控的四个断档——**问题不清、跨界失控、轻信二手、换窗失忆**——拆为四个可单用、可接力的轻量 Markdown Skill。需求已极明确的一次性小脚本、已知小 bug 修复或重型企业 PLM 审批**无需使用**。
+将 AI 辅助研发最易失控的四个断档——**问题不清、跨界失控、轻信二手、换窗失忆**——拆为四个可单用、可接力的轻量 Markdown Skill，并针对 **≥3 个异质硬专业域**的高复杂度设想配套可选按需外挂 **`domain-shard-grounding`**（1-Hop 按域只读冲撞与反平滑冲突汇总，拍板后由 `idea-domain-grounding` 直吸 5 槽建基，常规 1–2 域设想零加载）。需求已极明确的一次性小脚本、已知小 bug 修复或重型企业 PLM 审批**无需使用**。
 
 ---
 
@@ -111,14 +111,15 @@
 **使用提示**：部署安装时**切勿**将下方开发态基座混入运行态 `skills/`；**同时欢迎直接使用各模块下的开发态基座文件（`grounding/` / `dev-context/`）接续开发与二次定制**：
 
 ```text
-运行态目录（仅导入这些）                               开发态基座（勿导入运行态，欢迎使用基座文件接续开发）
-├── problem-to-idea/skill/problem-to-idea/           ├── problem-to-idea/grounding/
-├── idea-domain-grounding-bundle/runtime/            ├── idea-domain-grounding-bundle/dev-context/
-│   ├── SKILL.md                                     │   ├── *-map.md / *-domain-*.md
-│   ├── references/deepening-guide.md                │   └── *-evidence.md / *-decisions.md
+运行态目录（仅导入这些）                                   开发态基座（勿导入运行态，欢迎使用基座文件接续开发）
+├── problem-to-idea/skill/problem-to-idea/               ├── problem-to-idea/grounding/
+├── domain-shard-grounding/skill/domain-shard-grounding/ ├── domain-shard-grounding/grounding/
+├── idea-domain-grounding-bundle/runtime/                ├── idea-domain-grounding-bundle/dev-context/
+│   ├── SKILL.md                                         │   ├── *-map.md / *-domain-*.md
+│   ├── references/deepening-guide.md                    │   └── *-evidence.md / *-decisions.md
 │   └── scripts/validate_grounding.py
-├── domain-evidence/skill/domain-evidence/           ├── domain-evidence/grounding/
-└── dev-continuity/skill/dev-continuity/             └── dev-continuity/grounding/
+├── domain-evidence/skill/domain-evidence/               ├── domain-evidence/grounding/
+└── dev-continuity/skill/dev-continuity/                 └── dev-continuity/grounding/
 ```
 
 <details>
@@ -128,6 +129,7 @@
 | 现状 | 调用 Skill | 直接复制话术 |
 | :--- | :--- | :--- |
 | 痛点模糊，未想清做什么 | `problem-to-idea` | `XX 流程很别扭但没思路，用 problem-to-idea 陪我挖清真问题。` |
+| 跨 ≥3 个硬专业，怕单模型看漏/打架 | `domain-shard-grounding` | `我这个设想跨好几个硬专业水太深，先用 domain-shard-grounding 分域摸底把冲突和死穴撞出来。` |
 | 已有跨界设想，准备设计 | `idea-domain-grounding` | `我要做 XX，用 idea-domain-grounding 识别领域、做减法并建基座。` |
 | 拿不准工具限制或客观规律 | `domain-evidence` | `用 domain-evidence 核实当前基座的黑盒限制与待验证假设，出 EV 卡。` |
 | 迭代演化或跨窗口交接 | `dev-continuity` | `按 dev-continuity 只读核对 Git 仓库，更新快照/EVOLUTION 或生成 HANDOFF。` |

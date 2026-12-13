@@ -10,6 +10,8 @@
 | `DEC-02` | 阶段一增设伪清晰拦截、价值维度反查、体验题 3–5 行微标本、纯品味去 `(推荐)`、Spike-First 可选分流与反经验魔法数字红线 | 保持纯抽象选项 + 全题标 `(推荐)`，或强制所有项目一律先做原型 | 解决高主观体验/表达类项目“文档盖章、成品退货”痛点（`EV-07`），同时保持客观协议/算法类项目零额外流程税 | 若微标本导致阶段一普遍超两屏造成阅读疲劳时重审 / 有效 |
 | `DEC-03` | `[Superseded by DEC-04]` 原定纯 Markdown 兜底全部核验，实测大模型肉眼查字数/索引耗时且易漏，改为“零依赖单脚本 + 只读模型语义审” | — | — | `[Superseded by DEC-04]` |
 | `DEC-04` | 确定性机械检查交单文件零依赖 Python 脚本 `runtime/scripts/validate_grounding.py`（兼支 `--skill-root`）；独立只读模型仅专攻 P0 跨轮非回归与语义质量审；无 Python 自动降级纯 Markdown | 全交大模型肉眼核查机械项，或引入重型 CI / PyYAML / 多份平行 `references/` 与回归测试框架 | 砍掉 ~70% 模型机械审查负担并达确定性 0 漏检，同时符合 `EV-02` 官方 `scripts/` 规范且保持零外部依赖与单装可用 | 若脚本维护成本超过收益或与规范频繁脱节时重审 / 有效 |
+| `DEC-05` | 复杂 ≥3 异质硬域设想按名外挂同套件 `domain-shard-grounding` 执行 1-Hop 只读并行冲撞，阶段一直吸 5 槽拍板结果禁重问（支持单装降级回退单代理） | 放开早期无约束多角色辩论，或将其做成与阶段一重复盘问的串行必经关 | 经自举与非软件实战验证按域隔离冲撞可补足单窗多域盲区，同时按名外挂与 5 槽直吸守住主套件早期零流程税与单装可用性 | 若外挂触发率过低或引发误触增税时重审 / 有效 |
+| `DEC-06` | 推行「人机双语隔离」：落盘 `.md` 保 AI 优先压缩编号；聊天层提问/改前确认/交付首段说人话（编号仅括号索引）、多选模糊答复禁代拍板、完工首段先给 3–5 句白话验货单 | 把落盘 `.md` 也写成大白话长文，或放任聊天层直抛内部编号黑话 | 解决 `EV-11` 暴露的“人类看不懂只能猜题盖章、闭环后不踏实”痛点，同时守住 `EV-01`/`EV-03` 落盘高信噪比预算 | 若白话验货单致对话明显冗长影响专家效率时重审 / 有效 |
 
 ## 2. 跨切片挂起队列（PEND-xx）
 
@@ -23,3 +25,7 @@
 | `PEND-06` | `DEC-03` / `EV-09` | `idea-domain-grounding-domain-skill-engineering.md`、`runtime/SKILL.md` 及 `runtime/references/deepening-guide.md` | `ACT-SKL-01/03` 增 `dev→runtime` 硬参数回对与 `<填槽>` 防照抄；等量瘦身同步 `SKILL.md`（禁照抄三检）与 `deepening-guide.md`（补 `GC 3–5 条`、`T` 排歧/`IF` 映射槽、覆盖链、四维核验与分维验收单） | 已完成 (2026-12-13) |
 | `PEND-07` | `DEC-03` / `EV-09` 跨技能联动 | `domain-evidence/skill/domain-evidence/SKILL.md`（及 `domain-evidence-domain-context.md`） | 修订第 48 行三检模板为显式 `<具体判断>` 填槽并明令禁照抄占位标签 | 已完成 (2026-12-13) |
 | `PEND-08` | `DEC-04` 机械/语义核验解耦 | L0、`context-contract`、`skill-engineering`、`deepening-guide.md` 及 `runtime/scripts/validate_grounding.py` | 收窄 `Non-Goals` 允零依赖可选单脚本，落地双模式校验脚本并在文档同步先脚本后语义审与无 Python 降级口径 | 已完成 (2026-12-13) |
+| `PEND-09` | `DEC-05` / L0 `IF-05` 扩展 | `idea-domain-grounding-domain-requirements-cia.md` | 等量瘦身同步 `domain-shard-grounding` 按名外挂 1-Hop 冲撞、5 槽直吸与单装降级至机制表、`ACT-REQ-04` 与只读 `GC-REQ-05` | 已完成 (2026-12-13) |
+| `PEND-10` | `DEC-05` 同步运行态 | `runtime/SKILL.md` | 等量瘦身同步 `domain-shard-grounding` 按名外挂、`<project-slug>-shard-brief.md` / 同会话 5 槽直吸与单装降级，严守 ≤6,000 字 | 已完成 (2026-12-13) |
+| `PEND-11` | `DEC-06` / `EV-11` | `requirements-cia` L1、`runtime/SKILL.md` 及 `runtime/references/deepening-guide.md` | 无损等量瘦身同步人机双语隔离（对话说人话/编号仅括号索引）、多选模糊答复禁代拍与交付首段 3–5 句白话验货单，严守 L1 ≤4,000 / 运行态 ≤6,000 字 | 已完成 (2026-12-13) |
+| `PEND-12` | `DEC-06` / `EV-11` 跨技能联动 | `domain-shard-grounding` 基座、证据账本（`EV-07`）与运行态 `SKILL.md` | 同步人机双语隔离、防猜题门控与模板 B 顶部 3–5 句「白话速览」验货块，并对齐 `INV-05` | 已完成 (2026-12-13) |
