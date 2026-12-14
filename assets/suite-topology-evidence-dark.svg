@@ -1,120 +1,305 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 414" width="1080" height="414" role="img" aria-label="四件套治理下受管项目的文件与 Git 实态依赖图谱 (dark)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1106 854" width="1106" height="854" role="img" aria-label="五件套协同治理：Skill、受管文件与 Git 实态交互拓扑 (dark-evidence)">
   <defs>
-    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#7A7870" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="arr-arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#7A7870" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="arr-hi-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#E08668" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="arr-terra-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#E08668" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-amber-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#D9A45B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-sage-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#94AB74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-slate-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#7FA3BA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-plum-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8" fill="none" stroke="#B291AC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect x="1" y="1" width="1078" height="412" rx="14" fill="#161614" stroke="#32312C" stroke-width="1"/>
-  <text x="32" y="32" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="1.2" fill="#E08668">GOVERNED PROJECT · SINGLE-PLANE FILE &amp; GIT TOPOLOGY · VIEW: L1 取证与熔断</text>
-  <text x="32" y="56" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif" font-size="18.5" font-weight="500" fill="#F2F0EA">四件套治理下受管项目的文件与 Git 实态依赖图谱<tspan fill="#9A9890"> · 11 实体 / 单一项目本体平面</tspan></text>
-  <circle cx="36" cy="75" r="4" fill="#E08668"/>
-  <text x="45" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C7C5BD">构思与领域基座</text>
-  <circle cx="150" cy="75" r="4" fill="#94AB74"/>
-  <text x="159" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C7C5BD">一手证据与现行规格</text>
-  <circle cx="288" cy="75" r="4" fill="#7FA3BA"/>
-  <text x="297" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C7C5BD">跨窗连续性三账本</text>
-  <circle cx="414" cy="75" r="4" fill="#B291AC"/>
-  <text x="423" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C7C5BD">代码与物理真值层</text>
-  <text x="1048" y="54" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#9A9890">PURE MARKDOWN · GIT-FIRST</text>
-  <rect x="28" y="94" width="744" height="294" rx="12" fill="#1B1B18" stroke="#3D3C36" stroke-width="1" stroke-dasharray="5 4"/>
-  <text x="42" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#9A9890">受管项目文档治理层（纯 Markdown · 随工程演进，与代码仓同管或独立文档仓）</text>
-  <rect x="800" y="94" width="252" height="294" rx="12" fill="#1B1B18" stroke="#8E6E88" stroke-width="1" stroke-dasharray="5 4"/>
-  <text x="814" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#CAAAC4">代码与物理真值（冲突时代码优先）</text>
-  <path d="M 154.0 196.0 L 154.0 216.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 264.0 244.0 C 275.7 244.0, 278.3 162.0, 290.0 162.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 264.0 256.0 C 275.7 256.0, 278.3 338.0, 290.0 338.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 154.0 304.0 L 154.0 284.0" fill="none" stroke="#E08668" stroke-width="1.6" opacity="1" marker-end="url(#arr-hi-dark)"/>
-  <path d="M 264.0 332.0 C 275.7 332.0, 278.3 258.0, 290.0 258.0" fill="none" stroke="#E08668" stroke-width="1.6" opacity="1" marker-end="url(#arr-hi-dark)"/>
-  <path d="M 264.0 344.0 C 275.7 344.0, 278.3 338.0, 290.0 338.0" fill="none" stroke="#E08668" stroke-width="1.6" opacity="1" marker-end="url(#arr-hi-dark)"/>
-  <path d="M 400.0 196.0 L 400.0 216.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 400.0 304.0 L 400.0 284.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 510.0 162.0 C 521.7 162.0, 524.3 162.0, 536.0 162.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 510.0 242.0 C 521.7 242.0, 524.3 170.0, 536.0 170.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 510.0 258.0 C 521.7 258.0, 524.3 338.0, 536.0 338.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 646.0 196.0 L 646.0 216.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 756.0 162.0 C 783.0 162.0, 789.0 168.0, 816.0 168.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 756.0 244.0 C 783.0 244.0, 789.0 200.0, 816.0 200.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 756.0 338.0 C 783.0 338.0, 789.0 224.0, 816.0 224.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" marker-end="url(#arr-dark)"/>
-  <path d="M 756.0 258.0 C 783.0 258.0, 789.0 326.0, 816.0 326.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
-  <path d="M 926.0 260.0 L 926.0 280.0" fill="none" stroke="#7A7870" stroke-width="1.1" opacity="0.18" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
-  <g opacity="0.24">
-    <rect x="44" y="128" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
-    <rect x="45" y="134" width="4" height="56" rx="2" fill="#E08668"/>
-    <text x="58" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-problem-brief.md</text>
-    <text x="58" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">4槽交接卡 · 痛点/底线/裁剪</text>
-    <text x="58" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">由 problem-to-idea 按需产出</text>
+  <rect x="1" y="1" width="1104" height="852" rx="14" fill="#161614" stroke="#32312C" stroke-width="1"/>
+  <text x="28" y="30" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="1.2" fill="#E08668">GOVERNED PROJECT v2.0 · SKILLS × FILES × GIT TOPOLOGY · VIEW: L1 一手取证与反转熔断</text>
+  <text x="1078" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#9A9890">PURE MARKDOWN · GIT-FIRST · SINGLE TRUTH</text>
+  <text x="28" y="54" font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif" font-size="18.5" font-weight="500" fill="#F2F0EA">五件套协同治理：Skill、受管文件与 Git 实态交互拓扑<tspan fill="#9A9890" font-size="14"> · 聚焦：EV-xx 证实升真值 / 证伪熔断 / 冲撞卡点升 L1 / 换轨留 W 压墓碑</tspan></text>
+  <circle cx="32" cy="73" r="4" fill="#E08668"/>
+  <text x="41" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#C7C5BD">构思与双层基座 (problem-to-idea · idea-domain-grounding)</text>
+  <circle cx="358" cy="73" r="4" fill="#D9A45B"/>
+  <text x="367" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#C7C5BD">三档冲撞引擎 (domain-shard-grounding · 只读)</text>
+  <circle cx="622" cy="73" r="4" fill="#94AB74"/>
+  <text x="631" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#C7C5BD">实证与规格 (domain-evidence · specs)</text>
+  <circle cx="842" cy="73" r="4" fill="#7FA3BA"/>
+  <text x="851" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#C7C5BD">连续性 (dev-continuity)</text>
+  <circle cx="992" cy="73" r="4" fill="#B291AC"/>
+  <text x="1001" y="77" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#C7C5BD">Git/物理真值</text>
+  <g opacity="1.0">
+    <rect x="24" y="90" width="1046" height="88" rx="11" fill="#221E17" stroke="#B38340" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="38" y="112" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#D9A45B">◆ domain-shard-grounding</text>
+    <text x="38" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#F2F0EA">全周期三档非对称冲撞引擎</text>
+    <text x="38" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#9A9890">1-Hop 只读隔离 · 禁互聊/自动投票</text>
+    <text x="38" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#9A9890">无常驻落盘 · 输出简报交人类拍板</text>
   </g>
-  <g>
-    <rect x="44" y="216" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
-    <rect x="45" y="222" width="4" height="56" rx="2" fill="#E08668"/>
-    <text x="58" y="239" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-map.md (L0 路由根)</text>
-    <text x="58" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">≤100行 · R/S/W 与 T/IF/INV</text>
-    <text x="58" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">由 idea-domain-grounding 维护</text>
+  <g opacity="1.0">
+    <rect x="232" y="102" width="258" height="64" rx="8" fill="#1F1F1C" stroke="#B38340" stroke-width="1.2"/>
+    <rect x="233" y="107" width="4" height="54" rx="2" fill="#D9A45B"/>
+    <text x="245" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#F2F0EA">招式 A · 跨 ≥3 异质硬域排雷</text>
+    <text x="245" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">3–4 互斥域并行侦察 · 暴露死穴与漏域</text>
+    <text x="245" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#D9A45B">→ 喂 idea-domain-grounding 阶段一</text>
   </g>
-  <g>
-    <rect x="44" y="304" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#728757" stroke-width="1.2"/>
-    <rect x="45" y="310" width="4" height="56" rx="2" fill="#94AB74"/>
-    <text x="58" y="327" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-evidence.md</text>
-    <text x="58" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">4行 EV-xx 卡 · L1 纯净三态</text>
-    <text x="58" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">由 domain-evidence 实证维护</text>
+  <g opacity="1.0">
+    <rect x="504" y="102" width="258" height="64" rx="8" fill="#1F1F1C" stroke="#B38340" stroke-width="1.2"/>
+    <rect x="505" y="107" width="4" height="54" rx="2" fill="#D9A45B"/>
+    <text x="517" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#F2F0EA">招式 B · 1–2 域高返工路线冲撞</text>
+    <text x="517" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">限 2 路互斥架构前提 / 异构模型推演</text>
+    <text x="517" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#D9A45B">→ 助 *-route 选型 · 卡点交 evidence 冲 L1</text>
   </g>
-  <g opacity="0.24">
-    <rect x="290" y="128" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
-    <rect x="291" y="134" width="4" height="56" rx="2" fill="#E08668"/>
-    <text x="304" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-domain-*.md (L1 子域)</text>
-    <text x="304" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">≤80行 · 机制表/ACT/只读 GC</text>
-    <text x="304" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">单挂 1 份主 L1 · 写查分离</text>
+  <g opacity="0.2">
+    <rect x="776" y="102" width="282" height="64" rx="8" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
+    <rect x="777" y="107" width="4" height="54" rx="2" fill="#D9A45B"/>
+    <text x="789" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#F2F0EA">招式 C · 中途缝合怪洁净室破旧锚</text>
+    <text x="789" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">仅派 1 只读代理 · 只喂 truth/L0+报错</text>
+    <text x="789" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#D9A45B">剥离旧 route/L1/L2 → 与修补案并置拍板</text>
   </g>
-  <g>
-    <rect x="290" y="216" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#728757" stroke-width="1.2"/>
-    <rect x="291" y="222" width="4" height="56" rx="2" fill="#94AB74"/>
-    <text x="304" y="239" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">specs/*.md (现行规格)</text>
-    <text x="304" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">删旧留新快照 · 禁留死方案</text>
-    <text x="304" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">由 dev-continuity L2 维护</text>
+  <rect x="24" y="220" width="796" height="376" rx="12" fill="#1B1B18" stroke="#3D3C36" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="38" y="239" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#9A9890">受管项目文档治理层（纯 Markdown）</text>
+  <text x="806" y="239" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#9A9890">早期双文件 → 过三闸收编入 L0/L1（禁并存）</text>
+  <rect x="836" y="220" width="234" height="376" rx="12" fill="#1B1B18" stroke="#8E6E88" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="848" y="239" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#CAAAC4">代码与物理真值（稳态代码优先）</text>
+  <g opacity="1.0">
+    <rect x="34" y="334" width="234" height="166" rx="10" fill="#2E211C" stroke="#C47154" stroke-width="1.15" stroke-dasharray="4 3"/>
+    <text x="44" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="600" fill="#E08668">早期轻态双文件 · idea-domain-grounding</text>
   </g>
-  <g>
-    <rect x="290" y="304" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
-    <rect x="291" y="310" width="4" height="56" rx="2" fill="#E08668"/>
-    <text x="304" y="327" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">*-decisions.md</text>
-    <text x="304" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">DEC 权衡墓碑 · PEND 挂起队列</text>
-    <text x="304" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">跨切片联动与防盲从护栏</text>
+  <g opacity="1.0">
+    <rect x="324" y="252" width="234" height="168" rx="10" fill="#2E211C" stroke="#C47154" stroke-width="1.15"/>
+    <text x="334" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="600" fill="#E08668">深化期单一真值 · 吸收后删双文件</text>
   </g>
-  <g opacity="0.24">
-    <rect x="536" y="128" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
-    <rect x="537" y="134" width="4" height="56" rx="2" fill="#7FA3BA"/>
-    <text x="550" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">HANDOFF.md</text>
-    <text x="550" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">瘦身交接单 ≤80行 (-71.9%)</text>
-    <text x="550" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">dev-continuity 冷启动入口</text>
+  <g opacity="1.0">
+    <rect x="24" y="624" width="1046" height="214" rx="12" fill="#1D1B18" stroke="#69584A" stroke-width="1.1" stroke-dasharray="5 4"/>
+    <text x="38" y="644" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#F2F0EA">L0 整块换轨重生 5 步闭环<tspan fill="#9A9890" font-weight="400"> · 有退路的受控实验（原主干 main 零污染 · 胜出合回 / 败出三因退场）</tspan></text>
+    <text x="1056" y="644" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#D9A45B">触发：招式 C 洁净破锚 / 战略改向 → 人类拍板</text>
   </g>
-  <g opacity="0.24">
-    <rect x="536" y="216" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
-    <rect x="537" y="222" width="4" height="56" rx="2" fill="#7FA3BA"/>
-    <text x="550" y="239" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">RUNBOOK.md</text>
-    <text x="550" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">非标准构建与高代价踩坑红线</text>
-    <text x="550" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">dev-continuity L3 固化</text>
+  <path d="M 441 252 L 441 188 L 916 188 L 916 166" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" stroke-dasharray="4 3" marker-end="url(#arr-arrow-dark)"/>
+  <g opacity="0.2">
+    <rect x="693.0" y="179.0" width="178" height="16" rx="4" fill="#242320" stroke="#424039" stroke-width="0.8"/>
+    <text x="782" y="190.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.4" font-weight="500" fill="#C7C5BD">仅喂 truth/L0+报错 (剥离旧路线/L1/L2)</text>
   </g>
-  <g opacity="0.24">
-    <rect x="536" y="304" width="220" height="68" rx="9" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
-    <rect x="537" y="310" width="4" height="56" rx="2" fill="#7FA3BA"/>
-    <text x="550" y="327" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">EVOLUTION.md</text>
-    <text x="550" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">方案演化摘要 · Git SHA 锚点</text>
-    <text x="550" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">dev-continuity L2 追加考古</text>
+  <path d="M 284 166 L 284 358 L 268 358" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <g opacity="0.2">
+    <rect x="252.0" y="195.0" width="64" height="16" rx="4" fill="#242320" stroke="#424039" stroke-width="0.8"/>
+    <text x="284" y="206.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.4" font-weight="500" fill="#C7C5BD">A: 跨域排雷</text>
   </g>
-  <g opacity="0.24">
-    <rect x="816" y="128" width="220" height="132" rx="9" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
-    <rect x="817" y="134" width="4" height="120" rx="2" fill="#B291AC"/>
-    <text x="830" y="151" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">代码仓 (Git HEAD)</text>
-    <text x="830" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">第一事实源 · 冲突遵循 91.4%</text>
-    <text x="830" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">入站只读 git 核对 · L4 零税</text>
-    <text x="830" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">tag / SHA 锚定历史与实测</text>
+  <path d="M 576 166 L 576 204 L 296 204 L 296 458 L 268 458" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 632 166 L 632 211 L 306 211 L 306 534 L 262 534" fill="none" stroke="#94AB74" stroke-width="1.75" opacity="1.0" stroke-dasharray="4 3" marker-end="url(#arr-sage-dark)"/>
+  <g opacity="1.0">
+    <rect x="497.0" y="198.0" width="86" height="16" rx="4" fill="#242320" stroke="#424039" stroke-width="0.8"/>
+    <text x="540" y="209.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.4" font-weight="500" fill="#94AB74">B: 2路对撞/冲L1</text>
   </g>
-  <g opacity="0.24">
-    <rect x="816" y="280" width="220" height="92" rx="9" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2" stroke-dasharray="4 3"/>
-    <text x="830" y="303" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#F2F0EA">硬件/版次实态 (可选)</text>
-    <text x="830" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">原理图/PCB/飞线与固件配对</text>
-    <text x="830" y="337" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#9A9890">hardware-embedded-profile</text>
+  <path d="M 1058 134 L 1088 134 L 1088 640 L 1070 640" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" stroke-dasharray="4 3" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 151 316 L 151 334" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 151 518 L 151 500" fill="none" stroke="#94AB74" stroke-width="1.75" opacity="1.0" marker-end="url(#arr-sage-dark)"/>
+  <path d="M 268 402 C 288 402, 298 312, 324 312" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <g opacity="0.2">
+    <rect x="267.0" y="331.0" width="58" height="16" rx="4" fill="#242320" stroke="#424039" stroke-width="0.8"/>
+    <text x="296" y="342.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.4" font-weight="500" fill="#C7C5BD">过三闸收编</text>
+  </g>
+  <path d="M 262 544 C 294 544, 300 384, 324 384" fill="none" stroke="#94AB74" stroke-width="1.75" opacity="1.0" marker-end="url(#arr-sage-dark)"/>
+  <path d="M 262 554 C 290 554, 298 466, 330 466" fill="none" stroke="#94AB74" stroke-width="1.75" opacity="1.0" marker-end="url(#arr-sage-dark)"/>
+  <path d="M 262 564 L 330 564" fill="none" stroke="#94AB74" stroke-width="1.75" opacity="1.0" marker-end="url(#arr-sage-dark)"/>
+  <path d="M 441 338 L 441 348" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 441 420 L 441 436" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 441 518 L 441 500" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 558 292 L 592 292" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 552 456 C 572 456, 574 310, 592 310" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 552 478 C 572 478, 574 484, 592 484" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 552 550 C 574 550, 576 504, 592 504" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 700 328 L 700 346" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 808 292 L 848 292" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 808 382 L 848 382" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 808 412 C 826 412, 830 494, 848 494" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" stroke-dasharray="4 3" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 808 486 C 826 486, 830 412, 848 412" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 953 428 L 953 450" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" stroke-dasharray="4 3" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 151 584 L 151 610 L 343 610 L 343 656" fill="none" stroke="#94AB74" stroke-width="1.75" opacity="1.0" stroke-dasharray="4 3" marker-end="url(#arr-sage-dark)"/>
+  <g opacity="1.0">
+    <rect x="186.0" y="601.0" width="120" height="16" rx="4" fill="#242320" stroke="#424039" stroke-width="0.8"/>
+    <text x="246" y="612.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.4" font-weight="500" fill="#94AB74">留 W / 压旧墓碑 / 续编 EV</text>
+  </g>
+  <path d="M 884 596 L 884 610 L 751 610 L 751 656" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" stroke-dasharray="4 3" marker-end="url(#arr-arrow-dark)"/>
+  <g opacity="0.2">
+    <rect x="776.0" y="601.0" width="84" height="16" rx="4" fill="#242320" stroke="#424039" stroke-width="0.8"/>
+    <text x="818" y="612.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.4" font-weight="500" fill="#C7C5BD">Git tag 同尺对比</text>
+  </g>
+  <path d="M 953 656 L 953 596" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <g opacity="0.2">
+    <rect x="914.0" y="601.0" width="78" height="16" rx="4" fill="#242320" stroke="#424039" stroke-width="0.8"/>
+    <text x="953" y="612.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.4" font-weight="500" fill="#C7C5BD">胜出合回 main</text>
+  </g>
+  <path d="M 232 698 L 246 698" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 438 698 L 452 698" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 644 698 L 658 698" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 850 698 L 864 698" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" marker-end="url(#arr-arrow-dark)"/>
+  <path d="M 754 742 L 754 756" fill="none" stroke="#7A7870" stroke-width="1.05" opacity="0.14" stroke-dasharray="4 3" marker-end="url(#arr-arrow-dark)"/>
+  <g opacity="0.2">
+    <rect x="40" y="252" width="222" height="64" rx="8.5" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
+    <rect x="41" y="257" width="4" height="54" rx="2" fill="#E08668"/>
+    <text x="53" y="272" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">*-problem-brief.md</text>
+    <text x="53" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">4 槽交接卡 · 痛点/底线/裁剪</text>
+    <text x="53" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#E08668">◆ problem-to-idea · 按需产出</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="42" y="358" width="218" height="64" rx="8.5" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="43" y="363" width="4" height="54" rx="2" fill="#E08668"/>
+    <text x="55" y="378" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">*-truth.md</text>
+    <rect x="204" y="365" width="48" height="16" rx="4" fill="#2E211C" stroke="#C47154" stroke-width="0.8"/>
+    <text x="228.0" y="376.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" fill="#E08668">稳固真值</text>
+    <text x="55" y="396" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">R/已证W/底线/NR-xx/黑盒标尺</text>
+    <text x="55" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#E08668">换轨无损继承 · 唯一稳定记忆</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="42" y="428" width="218" height="64" rx="8.5" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="43" y="433" width="4" height="54" rx="2" fill="#E08668"/>
+    <text x="55" y="448" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">*-route.md</text>
+    <rect x="204" y="435" width="48" height="16" rx="4" fill="#2E211C" stroke="#C47154" stroke-width="0.8"/>
+    <text x="228.0" y="446.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" fill="#E08668">二态路线</text>
+    <text x="55" y="466" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">现行方案、依赖降维与接口假设</text>
+    <text x="55" y="482" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#E08668">暂定可整块换轨 · 锁定进门控</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="40" y="518" width="222" height="66" rx="8.5" fill="#1F1F1C" stroke="#728757" stroke-width="1.2"/>
+    <rect x="41" y="523" width="4" height="56" rx="2" fill="#94AB74"/>
+    <text x="53" y="538" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">*-evidence.md</text>
+    <text x="53" y="556" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">4 行 EV-xx 卡 · 证实/证伪/存疑</text>
+    <text x="53" y="572" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#94AB74">◆ domain-evidence · L1 实证</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="332" y="274" width="218" height="64" rx="8.5" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="333" y="279" width="4" height="54" rx="2" fill="#E08668"/>
+    <text x="345" y="294" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">*-map.md (L0)</text>
+    <rect x="503" y="281" width="39" height="16" rx="4" fill="#2E211C" stroke="#C47154" stroke-width="0.8"/>
+    <text x="522.5" y="292.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" fill="#E08668">路由根</text>
+    <text x="345" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">≤100行 · R/S/W/T/IF/INV 总路由</text>
+    <text x="345" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#E08668">◆ idea-domain-grounding</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="332" y="348" width="218" height="64" rx="8.5" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="333" y="353" width="4" height="54" rx="2" fill="#E08668"/>
+    <text x="345" y="368" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">*-domain-*.md (L1)</text>
+    <rect x="512" y="355" width="30" height="16" rx="4" fill="#2E211C" stroke="#C47154" stroke-width="0.8"/>
+    <text x="527.0" y="366.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" fill="#E08668">子域</text>
+    <text x="345" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">≤80行 · 机制表/ACT/只读 GC 块</text>
+    <text x="345" y="402" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#E08668">单挂 1 份主 L1 · 四维只读核验</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="330" y="436" width="222" height="64" rx="8.5" fill="#1F1F1C" stroke="#728757" stroke-width="1.2"/>
+    <rect x="331" y="441" width="4" height="54" rx="2" fill="#94AB74"/>
+    <text x="343" y="456" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">specs/*.md (L2)</text>
+    <text x="343" y="474" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">删旧留新现行规格 · 禁留死方案</text>
+    <text x="343" y="490" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#94AB74">◆ dev-continuity L2 懒剥离</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="330" y="518" width="222" height="66" rx="8.5" fill="#1F1F1C" stroke="#C47154" stroke-width="1.2"/>
+    <rect x="331" y="523" width="4" height="56" rx="2" fill="#E08668"/>
+    <text x="343" y="538" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">*-decisions.md</text>
+    <text x="343" y="556" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">DEC 权衡墓碑 · PEND 挂起队列</text>
+    <text x="343" y="572" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#E08668">◆ grounding · 跨切片防盲从</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="592" y="254" width="216" height="74" rx="8.5" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
+    <rect x="593" y="259" width="4" height="64" rx="2" fill="#7FA3BA"/>
+    <text x="605" y="274" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">HANDOFF.md</text>
+    <text x="605" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">≤80 行冷启动交接单 (-71.9%)</text>
+    <text x="605" y="308" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#7FA3BA">◆ dev-continuity · 稳态/清场态</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="592" y="346" width="216" height="84" rx="8.5" fill="#1F1F1C" stroke="#5E7D92" stroke-width="1.2"/>
+    <rect x="593" y="351" width="4" height="74" rx="2" fill="#7FA3BA"/>
+    <text x="605" y="366" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">RUNBOOK.md</text>
+    <text x="605" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">第 0 节：受控外部态（3–6 项）</text>
+    <text x="605" y="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">非标准构建、标定与高代价踩坑</text>
+    <text x="605" y="418" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#7FA3BA">◆ dev-continuity L3 (+evidence)</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="592" y="448" width="216" height="74" rx="8.5" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
+    <rect x="593" y="453" width="4" height="64" rx="2" fill="#7FA3BA"/>
+    <text x="605" y="468" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">EVOLUTION.md</text>
+    <text x="605" y="486" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">追加式演化摘要 · Git SHA/tag 锚</text>
+    <text x="605" y="502" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#7FA3BA">◆ dev-continuity L2/L0 考古</text>
+  </g>
+  <g opacity="0.25">
+    <rect x="592" y="536" width="216" height="46" rx="7" fill="#1D252B" stroke="#5E7D92" stroke-width="0.9"/>
+    <text x="602" y="555" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="600" fill="#7FA3BA">改动五档：L0 换轨 · L1 熔断回基座</text>
+    <text x="602" y="572" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#C7C5BD">L2 规格+演化 · L3 踩坑 · L4 零税</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="848" y="254" width="210" height="174" rx="8.5" fill="#1F1F1C" stroke="#32312C" stroke-width="1.25"/>
+    <rect x="849" y="260" width="4" height="162" rx="2" fill="#B291AC"/>
+    <text x="861" y="275" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="600" fill="#F2F0EA">代码仓 (Git main)</text>
+    <text x="861" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">• 第一事实源 · 冲突遵循 91.4%</text>
+    <text x="861" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">• 入站只读 git 核对实态</text>
+    <text x="861" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">• L4 小修零文档税直提交</text>
+    <text x="861" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">• 换轨前保持干净并打轻量 tag</text>
+    <text x="869" y="370" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#B291AC">pivot-&lt;old&gt;-end 安全锚</text>
+    <text x="861" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#9A9890">切 pivot/&lt;new&gt; 隔离实验，</text>
+    <text x="861" y="411" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#9A9890">同尺胜出才合回主干</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="848" y="450" width="210" height="132" rx="8.5" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="860" y="472" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="600" fill="#F2F0EA">非 Git 外部态 / 硬件 (可选)</text>
+    <text x="860" y="494" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">• 原理图 / PCB / 飞线与固件</text>
+    <text x="860" y="514" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">• 宿主环境、数据载体与实测</text>
+    <text x="860" y="534" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#C7C5BD">• 多学科双分区按需展开</text>
+    <text x="860" y="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#B291AC">◆ 绑定 RUNBOOK 第 0 节</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="38" y="656" width="192" height="86" rx="8" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
+    <rect x="39" y="661" width="4" height="76" rx="2" fill="#7FA3BA"/>
+    <text x="50" y="676" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="600" fill="#F2F0EA">① 打标切分支再清场</text>
+    <text x="50" y="695" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">对话抽 NR-xx+3–5 黑盒标尺</text>
+    <text x="50" y="712" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">main 零改打 tag 切 pivot/</text>
+    <text x="50" y="729" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#7FA3BA">退回 truth · 清旧码与 L0/L1/L2</text>
+  </g>
+  <g opacity="1.0">
+    <rect x="246" y="656" width="192" height="86" rx="8" fill="#1F1F1C" stroke="#728757" stroke-width="1.2"/>
+    <rect x="247" y="661" width="4" height="76" rx="2" fill="#94AB74"/>
+    <text x="258" y="676" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="600" fill="#F2F0EA">② 新分支重搜续编 EV</text>
+    <text x="258" y="695" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">重走阶段一拆新域(可冲撞)</text>
+    <text x="258" y="712" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">留旧 W 卡 · 旧选型压墓碑</text>
+    <text x="258" y="729" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#94AB74">续编 EV-xx 冲新路线 L1</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="452" y="656" width="192" height="86" rx="8" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
+    <rect x="453" y="661" width="4" height="76" rx="2" fill="#E08668"/>
+    <text x="464" y="676" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="600" fill="#F2F0EA">③ 落暂定路线跑切片</text>
+    <text x="464" y="695" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">写 [探索暂定] *-route.md</text>
+    <text x="464" y="712" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">禁当场硬写重型 L1/L2</text>
+    <text x="464" y="729" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#E08668">新分支跑通 1 个最小切片</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="658" y="656" width="192" height="86" rx="8" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
+    <rect x="659" y="661" width="4" height="76" rx="2" fill="#D9A45B"/>
+    <text x="670" y="676" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="600" fill="#F2F0EA">④ 新旧同尺裁决门</text>
+    <text x="670" y="695" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">拿旧标尺背靠背测 vs tag</text>
+    <text x="670" y="712" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">新胜：转已锁定合回 main</text>
+    <text x="670" y="729" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#D9A45B">新败：禁硬合 → 走下方退场</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="864" y="656" width="192" height="86" rx="8" fill="#1F1F1C" stroke="#32312C" stroke-width="1.2"/>
+    <rect x="865" y="661" width="4" height="76" rx="2" fill="#B291AC"/>
+    <text x="876" y="676" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="600" fill="#F2F0EA">⑤ 回主干按需再生</text>
+    <text x="876" y="695" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">恢复稳态「代码优先」护栏</text>
+    <text x="876" y="712" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" fill="#C7C5BD">仅再中 TRG+三闸才重长</text>
+    <text x="876" y="729" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#B291AC">新建 L0/L1/L2（禁复用旧号）</text>
+  </g>
+  <g opacity="0.2">
+    <rect x="38" y="756" width="1018" height="68" rx="8" fill="#24201C" stroke="#4D4036" stroke-width="1.1"/>
+    <text x="50" y="774" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.4" font-weight="600" fill="#E08668">新方案不如旧方案时的三条安全退路（绝不因沉没成本硬合）：</text>
+    <line x1="382" y1="782" x2="382" y2="816" stroke="#3F352C" stroke-width="1"/>
+    <line x1="736" y1="782" x2="736" y2="816" stroke="#3F352C" stroke-width="1"/>
+    <text x="50" y="795" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="600" fill="#F2F0EA">退路 A · 缺旧边界护甲</text>
+    <text x="50" y="813" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#C7C5BD">git show pivot-&lt;old&gt;-end:&lt;path&gt; 补旧防线再同尺复测</text>
+    <text x="396" y="795" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="600" fill="#F2F0EA">退路 B · 根本缺陷（中止换轨）</text>
+    <text x="396" y="813" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#C7C5BD">回无损 main 删分支，向 truth/L0 与 EVOLUTION 记 NR-xx</text>
+    <text x="750" y="795" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="600" fill="#F2F0EA">退路 C · 仅单模块更优</text>
+    <text x="750" y="813" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.8" fill="#C7C5BD">回无损 main 按常规 L2 局部嫁接精华模块</text>
   </g>
 </svg>
