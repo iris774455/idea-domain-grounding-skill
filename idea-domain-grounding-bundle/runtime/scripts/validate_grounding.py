@@ -77,7 +77,7 @@ def expand_id_ranges(text: str) -> Set[str]:
     found: Set[str] = set()
     # Range patterns: PREFIX-01–PREFIX-04 / PREFIX-01..04 / PREFIX-01-04
     range_pat = re.compile(
-        r"\b(T|IF|INV|ACT(?:-[A-Z]+)?|GC(?:-[A-Z]+)?|EV|DEC|PEND|SPEC|TRG)-(\d{2})"
+        r"\b(T|IF|INV|ACT(?:-[A-Z]+)?|GC(?:-[A-Z]+)?|EV|DEC|PEND|SPEC|TRG|NR)-(\d{2})"
         r"(?:\s*(?:–|—|-|\.\.|至|到)\s*(?:\1-)?(\d{2}))\b"
     )
     for m in range_pat.finditer(clean):
@@ -88,7 +88,7 @@ def expand_id_ranges(text: str) -> Set[str]:
                 found.add(f"{prefix}-{n:02d}")
     # Single IDs
     single_pat = re.compile(
-        r"\b(T|IF|INV|ACT(?:-[A-Z]+)?|GC(?:-[A-Z]+)?|EV|DEC|PEND|SPEC|TRG)-(\d{2})\b"
+        r"\b(T|IF|INV|ACT(?:-[A-Z]+)?|GC(?:-[A-Z]+)?|EV|DEC|PEND|SPEC|TRG|NR)-(\d{2})\b"
     )
     for m in single_pat.finditer(clean):
         found.add(f"{m.group(1)}-{m.group(2)}")
@@ -171,13 +171,244 @@ def parse_readonly_yaml(lines: List[str]) -> Tuple[Optional[int], Optional[int],
     return block_start, block_end, data
 
 
+def _check_route_file(route_path: Path, report: Report, ev_refs_from_docs: Dict[str, Set[str]]) -> None:
+    r_text, r_lines = read_text(route_path)
+    report.metrics[route_path.name] = {
+        "lines": len(r_lines),
+        "chars": len(r_text),
+        "max_line": max((len(l) for l in r_lines), default=0),
+    }
+    if len(r_lines) > 120:
+        report.add("结构与预算", "FAIL", route_path.name, None, f"路线卡行数 {len(r_lines)} 超出硬上限 120 行。")
+    if len(r_text) > 4000:
+        report.add("结构与预算", "FAIL", route_path.name, None, f"路线卡字数 {len(r_text)} 超出 4,000 硬拦截。")
+    elif len(r_text) > 3500:
+        report.add("结构与预算", "WARN", route_path.name, None, f"路线卡字数 {len(r_text)} 触发 3,500 软提醒（未超 4,000 硬限）。")
+    for idx, l in enumerate(r_lines, 1):
+        if len(l) > 150:
+            report.add("结构与预算", "WARN", route_path.name, idx, f"单行长度 {len(l)} 字 (>150 字长墙提醒)。")
+    head = "\n".join(r_lines[:12])
+    if not ("探索暂定" in head or "已锁定" in head):
+        report.add("结构与预算", "FAIL", route_path.name, 1, "现行路线卡顶部缺少二态状态标签（`探索暂定` 或 `已锁定`）。")
+    seen_route_ids: Set[str] = set()
+    for idx, line in enumerate(r_lines, 1):
+        m_inv = re.match(r"^\s*-\s*(?:\*\*)?\[?.*?(INV-\d{2})`?(?:\*\*)?", line)
+        if m_inv:
+            rid = m_inv.group(1)
+            if rid in seen_route_ids:
+                report.add("交叉引用", "FAIL", route_path.name, idx, f"路线卡编号 {rid} 重复定义。")
+            seen_route_ids.add(rid)
+            for ev in re.findall(r"\bEV-\d{2}\b", line):
+                ev_refs_from_docs.setdefault(ev, set()).add(rid)
+        m_if = re.match(r"^\s*-\s*(?:\*\*)?\[?.*?(IF-\d{2})`?(?:\*\*)?", line)
+        if m_if:
+            rid = m_if.group(1)
+            if rid in seen_route_ids:
+                report.add("交叉引用", "FAIL", route_path.name, idx, f"路线卡编号 {rid} 重复定义。")
+            seen_route_ids.add(rid)
+            for ev in re.findall(r"\bEV-\d{2}\b", line):
+                ev_refs_from_docs.setdefault(ev, set()).add(rid)
+        if line.strip().startswith("|"):
+            for ev in re.findall(r"\bEV-\d{2}\b", line):
+                ev_refs_from_docs.setdefault(ev, set()).add(f"{route_path.name}:L{idx}")
+
+
+def _check_evidence_and_decisions(
+    ev_files: List[Path],
+    dec_files: List[Path],
+    ev_refs_from_docs: Dict[str, Set[str]],
+    report: Report,
+) -> None:
+    if ev_files:
+        ev_path = ev_files[0]
+        ev_text, ev_lines = read_text(ev_path)
+        report.metrics[ev_path.name] = {
+            "lines": len(ev_lines),
+            "chars": len(ev_text),
+            "max_line": max((len(l) for l in ev_lines), default=0),
+        }
+
+        index_map: Dict[str, Tuple[int, Set[str]]] = {}
+        card_map: Dict[str, Tuple[int, Set[str], str]] = {}
+
+        for idx, line in enumerate(ev_lines, 1):
+            s = line.strip()
+            if s.startswith("|") and re.search(r"\bEV-\d{2}\b", s):
+                cells = [c.strip() for c in s.strip("|").split("|")]
+                if len(cells) >= 6:
+                    m_ev = re.search(r"\b(EV-\d{2})\b", cells[0])
+                    if m_ev:
+                        ev_id = m_ev.group(1)
+                        if ev_id in index_map:
+                            report.add("交叉引用", "FAIL", ev_path.name, idx, f"证据索引表 {ev_id} 重复。")
+                        rel_ids = expand_id_ranges(cells[1])
+                        if re.search(r"(^|[\s/`])W([\s/`]|$)", cells[1]):
+                            rel_ids.add("W")
+                        index_map[ev_id] = (idx, rel_ids)
+
+        cur_ev: Optional[Tuple[str, int, Set[str], List[str]]] = None
+        for idx, line in enumerate(ev_lines, 1):
+            m_card = re.match(r"^####\s+`?(EV-\d{2})`?\s*\|(.*)$", line.strip())
+            if m_card:
+                if cur_ev:
+                    card_map[cur_ev[0]] = (cur_ev[1], cur_ev[2], "\n".join(cur_ev[3]))
+                ev_id = m_card.group(1)
+                rest = m_card.group(2)
+                if "[Superseded" in rest or "[Outdated" in rest:
+                    cur_ev = None
+                    continue
+                rel_ids = expand_id_ranges(rest)
+                if re.search(r"(^|[\s,`/：:])W([\s,`]|$)", rest):
+                    rel_ids.add("W")
+                cur_ev = (ev_id, idx, rel_ids, [line])
+            elif cur_ev is not None:
+                if line.strip().startswith(">") and "底线重申" in line:
+                    card_map[cur_ev[0]] = (cur_ev[1], cur_ev[2], "\n".join(cur_ev[3]))
+                    cur_ev = None
+                else:
+                    cur_ev[3].append(line)
+        if cur_ev:
+            card_map[cur_ev[0]] = (cur_ev[1], cur_ev[2], "\n".join(cur_ev[3]))
+
+        for ev_id, (idx_line, idx_ids) in sorted(index_map.items()):
+            if ev_id in card_map:
+                c_line, c_ids, c_body = card_map[ev_id]
+                if idx_ids != c_ids:
+                    report.add(
+                        "交叉引用",
+                        "FAIL",
+                        ev_path.name,
+                        idx_line,
+                        f"{ev_id} 索引表关联项 {sorted(idx_ids)} 与卡片头(L{c_line}) {sorted(c_ids)} 不一致。",
+                    )
+                if "基座建议" not in c_body:
+                    report.add("防照抄与格式", "FAIL", ev_path.name, c_line, f"{ev_id} 缺少 `基座建议` 栏。")
+                else:
+                    if (
+                        "语境符W / 代价不撞Non-Goals与底线 / 粒度直接遵循或降维" in c_body
+                        or "直接遵循或降维" in c_body
+                        or "语境=<" in c_body
+                        or "代价=<" in c_body
+                        or "粒度=<" in c_body
+                    ):
+                        report.add(
+                            "防照抄与格式",
+                            "FAIL",
+                            ev_path.name,
+                            c_line,
+                            f"{ev_id} 的 `基座建议` 疑似原样照抄三检占位模板（未逐项写出具体判断）。",
+                        )
+
+        for ev_id, refs in sorted(ev_refs_from_docs.items()):
+            if ev_id not in index_map:
+                report.add("交叉引用", "FAIL", ev_path.name, None, f"基座引用了 {ev_id}（{sorted(refs)}），但证据账本索引表缺失该卡。")
+                continue
+            idx_line, idx_ids = index_map[ev_id]
+            structural_refs = {r for r in refs if not r.endswith(".md") and ":L" not in r}
+            missing_refs = sorted(structural_refs - idx_ids)
+            if missing_refs:
+                report.add(
+                    "交叉引用",
+                    "FAIL",
+                    ev_path.name,
+                    idx_line,
+                    f"{ev_id} 索引表漏标反向引用项：{missing_refs}（基座中已引用本卡）。",
+                )
+
+    if dec_files:
+        dec_path = dec_files[0]
+        dec_text, dec_lines = read_text(dec_path)
+        report.metrics[dec_path.name] = {
+            "lines": len(dec_lines),
+            "chars": len(dec_text),
+            "max_line": max((len(l) for l in dec_lines), default=0),
+        }
+        if not ("现行代码" in dec_text and ("停手上报" in dec_text or "上报" in dec_text)):
+            report.add("结构与预算", "FAIL", dec_path.name, 3, "决策账本缺少“以现行代码为准、冲突停手上报”防盲从护栏。")
+        if "不入运行态" not in dec_text:
+            report.add("结构与预算", "WARN", dec_path.name, 3, "决策账本建议显式声明“不入运行态”。")
+
+
 def check_grounding_dir(grounding_dir: Path, report: Report) -> None:
     md_files = sorted(grounding_dir.glob("*.md"))
     map_files = [f for f in md_files if f.name.endswith("-map.md")]
+    truth_files = [f for f in md_files if f.name.endswith("-truth.md")]
+    route_files = [f for f in md_files if f.name.endswith("-route.md")]
+    brief_files = [f for f in md_files if f.name.endswith(("-problem-brief.md", "-shard-brief.md"))]
     ev_files = [f for f in md_files if f.name.endswith("-evidence.md")]
     dec_files = [f for f in md_files if f.name.endswith("-decisions.md")]
     legacy_stubs = [f for f in md_files if f.name.endswith("-domain-context.md")]
-    non_l1 = set(map_files + ev_files + dec_files + legacy_stubs)
+    non_l1 = set(map_files + truth_files + route_files + brief_files + ev_files + dec_files + legacy_stubs)
+
+    # Early dual-layer mode (*-truth.md + *-route.md without L0 *-map.md)
+    if not map_files and (truth_files or route_files):
+        ev_refs_from_docs: Dict[str, Set[str]] = {}
+        if not truth_files:
+            report.add("结构与预算", "FAIL", str(grounding_dir), None, "检测到路线卡 (*-route.md) 但缺少稳固真值基座 (*-truth.md)。")
+        else:
+            t_path = truth_files[0]
+            t_text, t_lines = read_text(t_path)
+            report.metrics[t_path.name] = {
+                "lines": len(t_lines),
+                "chars": len(t_text),
+                "max_line": max((len(l) for l in t_lines), default=0),
+            }
+            if len(t_lines) > 120:
+                report.add("结构与预算", "FAIL", t_path.name, None, f"真值基座行数 {len(t_lines)} 超出硬上限 120 行。")
+            if len(t_text) > 4000:
+                report.add("结构与预算", "FAIL", t_path.name, None, f"真值基座字数 {len(t_text)} 超出 4,000 硬拦截。")
+            elif len(t_text) > 3500:
+                report.add("结构与预算", "WARN", t_path.name, None, f"真值基座字数 {len(t_text)} 触发 3,500 软提醒。")
+            for idx, l in enumerate(t_lines, 1):
+                if len(l) > 150:
+                    report.add("结构与预算", "WARN", t_path.name, idx, f"单行长度 {len(l)} 字 (>150 字长墙提醒)。")
+            if not ("负结果" in t_text or "踩坑" in t_text):
+                report.add("结构与预算", "WARN", t_path.name, None, "真值基座建议保留「已踩坑/已证伪负结果」节供换轨无损继承。")
+            sec2_t = find_section_range(t_lines, "2.")
+            seen_t_ids: Set[str] = set()
+            if sec2_t:
+                for i in range(sec2_t[0] + 1, sec2_t[1]):
+                    line = t_lines[i]
+                    if "[Deprecated]" in line:
+                        continue
+                    m_t = re.search(r"\b(T-\d{2})\b", line)
+                    if m_t:
+                        tid = m_t.group(1)
+                        if tid in seen_t_ids:
+                            report.add("交叉引用", "FAIL", t_path.name, i + 1, f"真值基座术语编号 {tid} 重复定义。")
+                        seen_t_ids.add(tid)
+                        if not re.search(r"(非|不是|勿|而非|不等|区分|排歧)", line):
+                            report.add("防照抄与格式", "WARN", t_path.name, i + 1, f"真值基座术语 {tid} 建议补齐排歧锚点。")
+            sec1 = find_section_range(t_lines, "1.")
+            if sec1:
+                in_w = False
+                for i in range(sec1[0] + 1, sec1[1]):
+                    line = t_lines[i]
+                    if "(W)" in line or "外部前提" in line:
+                        in_w = True
+                    elif re.match(r"^\s*-\s*\*\*", line) and "外部前提" not in line:
+                        in_w = False
+                    if in_w:
+                        for ev in re.findall(r"\bEV-\d{2}\b", line):
+                            ev_refs_from_docs.setdefault(ev, set()).add("W")
+            for line in t_lines:
+                m_inv = re.match(r"^\s*-\s*(?:\*\*)?\[?.*?(INV-\d{2})`?(?:\*\*)?", line)
+                if m_inv:
+                    for ev in re.findall(r"\bEV-\d{2}\b", line):
+                        ev_refs_from_docs.setdefault(ev, set()).add(m_inv.group(1))
+                m_nr = re.match(r"^\s*-\s*(?:\*\*)?\[?.*?(NR-\d{2})`?(?:\*\*)?", line)
+                if m_nr:
+                    for ev in re.findall(r"\bEV-\d{2}\b", line):
+                        ev_refs_from_docs.setdefault(ev, set()).add(m_nr.group(1))
+
+        if not route_files:
+            report.add("结构与预算", "FAIL", str(grounding_dir), None, "检测到稳固真值基座 (*-truth.md) 但缺少现行路线卡 (*-route.md)。")
+        else:
+            _check_route_file(route_files[0], report, ev_refs_from_docs)
+
+        _check_evidence_and_decisions(ev_files, dec_files, ev_refs_from_docs, report)
+        return
+
     if map_files:
         project_slug = map_files[0].name[: -len("-map.md")]
         l1_files = [
@@ -186,6 +417,16 @@ def check_grounding_dir(grounding_dir: Path, report: Report) -> None:
         ]
     else:
         l1_files = [f for f in md_files if f not in non_l1 and "-domain-" in f.name]
+
+    if truth_files and map_files:
+        for tf in truth_files:
+            report.add(
+                "结构与预算",
+                "FAIL",
+                tf.name,
+                1,
+                "深化期目录同时存在 L0 (*-map.md) 与早期真值基座 (*-truth.md)，构成双真值源风险；请并入 L0 后清理旧 *-truth.md。",
+            )
 
     if legacy_stubs and map_files:
         for stub in legacy_stubs:
@@ -198,7 +439,7 @@ def check_grounding_dir(grounding_dir: Path, report: Report) -> None:
             )
 
     if not map_files:
-        report.add("结构与预算", "FAIL", str(grounding_dir), None, "未找到 L0 路由地图文件 (*-map.md)。")
+        report.add("结构与预算", "FAIL", str(grounding_dir), None, "未找到 L0 路由地图 (*-map.md) 或双文件基座 (*-truth.md + *-route.md)。")
         return
 
     map_path = map_files[0]
@@ -502,187 +743,135 @@ def check_grounding_dir(grounding_dir: Path, report: Report) -> None:
                     f"专属锁定约束 {inv} 在本 L1 第 2/3 节中无显式编号引用或 `[待承接/PEND-xx]` 标注，请核验是否已在 ACT 实质承接（防止约束悬空）。",
                 )
 
-    # --- Evidence Ledger checks ---
-    if ev_files:
-        ev_path = ev_files[0]
-        ev_text, ev_lines = read_text(ev_path)
-        report.metrics[ev_path.name] = {
-            "lines": len(ev_lines),
-            "chars": len(ev_text),
-            "max_line": max((len(l) for l in ev_lines), default=0),
-        }
+    # Optional deepening-stage *-route.md whitelist validation
+    for rf in route_files:
+        _check_route_file(rf, report, ev_refs_from_docs)
 
-        index_map: Dict[str, Tuple[int, Set[str]]] = {}
-        card_map: Dict[str, Tuple[int, Set[str], str]] = {}
-
-        # Parse 6-column index table
-        for idx, line in enumerate(ev_lines, 1):
-            s = line.strip()
-            if s.startswith("|") and re.search(r"\bEV-\d{2}\b", s):
-                cells = [c.strip() for c in s.strip("|").split("|")]
-                if len(cells) >= 6:
-                    m_ev = re.search(r"\b(EV-\d{2})\b", cells[0])
-                    if m_ev:
-                        ev_id = m_ev.group(1)
-                        if ev_id in index_map:
-                            report.add("交叉引用", "FAIL", ev_path.name, idx, f"证据索引表 {ev_id} 重复。")
-                        rel_ids = expand_id_ranges(cells[1])
-                        if re.search(r"(^|[\s/`])W([\s/`]|$)", cells[1]):
-                            rel_ids.add("W")
-                        index_map[ev_id] = (idx, rel_ids)
-
-        # Parse cards
-        cur_ev: Optional[Tuple[str, int, Set[str], List[str]]] = None
-        for idx, line in enumerate(ev_lines, 1):
-            m_card = re.match(r"^####\s+`?(EV-\d{2})`?\s*\|(.*)$", line.strip())
-            if m_card:
-                if cur_ev:
-                    card_map[cur_ev[0]] = (cur_ev[1], cur_ev[2], "\n".join(cur_ev[3]))
-                ev_id = m_card.group(1)
-                rest = m_card.group(2)
-                if "[Superseded" in rest or "[Outdated" in rest:
-                    cur_ev = None
-                    continue
-                rel_ids = expand_id_ranges(rest)
-                if re.search(r"(^|[\s,`/：:])W([\s,`]|$)", rest):
-                    rel_ids.add("W")
-                cur_ev = (ev_id, idx, rel_ids, [line])
-            elif cur_ev is not None:
-                if line.strip().startswith(">") and "底线重申" in line:
-                    card_map[cur_ev[0]] = (cur_ev[1], cur_ev[2], "\n".join(cur_ev[3]))
-                    cur_ev = None
-                else:
-                    cur_ev[3].append(line)
-        if cur_ev:
-            card_map[cur_ev[0]] = (cur_ev[1], cur_ev[2], "\n".join(cur_ev[3]))
-
-        # Compare index vs card headers
-        for ev_id, (idx_line, idx_ids) in sorted(index_map.items()):
-            if ev_id in card_map:
-                c_line, c_ids, c_body = card_map[ev_id]
-                if idx_ids != c_ids:
-                    report.add(
-                        "交叉引用",
-                        "FAIL",
-                        ev_path.name,
-                        idx_line,
-                        f"{ev_id} 索引表关联项 {sorted(idx_ids)} 与卡片头(L{c_line}) {sorted(c_ids)} 不一致。",
-                    )
-                # Check anti-boilerplate tri-check in 基座建议
-                if "基座建议" not in c_body:
-                    report.add("防照抄与格式", "FAIL", ev_path.name, c_line, f"{ev_id} 缺少 `基座建议` 栏。")
-                else:
-                    if (
-                        "语境符W / 代价不撞Non-Goals与底线 / 粒度直接遵循或降维" in c_body
-                        or "直接遵循或降维" in c_body
-                        or "语境=<" in c_body
-                        or "代价=<" in c_body
-                        or "粒度=<" in c_body
-                    ):
-                        report.add(
-                            "防照抄与格式",
-                            "FAIL",
-                            ev_path.name,
-                            c_line,
-                            f"{ev_id} 的 `基座建议` 疑似原样照抄三检占位模板（未逐项写出具体判断）。",
-                        )
-
-        # Check bidirectional EV references from L0/L1
-        for ev_id, refs in sorted(ev_refs_from_docs.items()):
-            if ev_id not in index_map:
-                report.add("交叉引用", "FAIL", ev_path.name, None, f"基座引用了 {ev_id}（{sorted(refs)}），但证据账本索引表缺失该卡。")
-                continue
-            idx_line, idx_ids = index_map[ev_id]
-            structural_refs = {r for r in refs if not r.endswith(".md") and ":L" not in r}
-            missing_refs = sorted(structural_refs - idx_ids)
-            if missing_refs:
-                report.add(
-                    "交叉引用",
-                    "FAIL",
-                    ev_path.name,
-                    idx_line,
-                    f"{ev_id} 索引表漏标反向引用项：{missing_refs}（基座中已引用本卡）。",
-                )
-
-    # --- Decisions Ledger checks ---
-    if dec_files:
-        dec_path = dec_files[0]
-        dec_text, dec_lines = read_text(dec_path)
-        report.metrics[dec_path.name] = {
-            "lines": len(dec_lines),
-            "chars": len(dec_text),
-            "max_line": max((len(l) for l in dec_lines), default=0),
-        }
-        if not ("现行代码" in dec_text and ("停手上报" in dec_text or "上报" in dec_text)):
-            report.add("结构与预算", "FAIL", dec_path.name, 3, "决策账本缺少“以现行代码为准、冲突停手上报”防盲从护栏。")
-        if "不入运行态" not in dec_text:
-            report.add("结构与预算", "WARN", dec_path.name, 3, "决策账本建议显式声明“不入运行态”。")
+    _check_evidence_and_decisions(ev_files, dec_files, ev_refs_from_docs, report)
 
 
-def check_skill_root(skill_root: Path, report: Report) -> None:
+def check_skill_root(skill_root: Path, report: Report, label: Optional[str] = None) -> Tuple[Optional[str], Optional[str]]:
+    prefix = f"{label}/" if label else ""
     skill_md = skill_root / "SKILL.md"
     if not skill_md.exists():
         report.add("Skill本体同步", "FAIL", str(skill_root), None, "未找到 SKILL.md。")
-        return
+        return None, None
 
     s_text, s_lines = read_text(skill_md)
-    report.metrics["runtime/SKILL.md"] = {
+    report.metrics[f"{prefix}SKILL.md"] = {
         "lines": len(s_lines),
         "chars": len(s_text),
         "max_line": max((len(l) for l in s_lines), default=0),
     }
 
     if len(s_lines) > 500:
-        report.add("Skill本体同步", "FAIL", "SKILL.md", None, f"SKILL.md 行数 {len(s_lines)} 超出 500 行上限。")
+        report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", None, f"SKILL.md 行数 {len(s_lines)} 超出 500 行上限。")
     if len(s_text) > 6000:
-        report.add("Skill本体同步", "FAIL", "SKILL.md", None, f"SKILL.md 字数 {len(s_text)} 超出 6,000 字上限。")
+        report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", None, f"SKILL.md 字数 {len(s_text)} 超出 6,000 字上限。")
     if "../" in s_text:
-        report.add("Skill本体同步", "FAIL", "SKILL.md", None, "SKILL.md 存在 `../` 跨 skill 父路径硬编码（单装会断链）。")
+        report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", None, "SKILL.md 存在 `../` 跨 skill 父路径硬编码（单装会断链）。")
 
-    # Frontmatter name & description
+    skill_name: Optional[str] = None
+    skill_desc: Optional[str] = None
     m_fm = re.match(r"^---\n(.*?)\n---", s_text, re.DOTALL)
     if not m_fm:
-        report.add("Skill本体同步", "FAIL", "SKILL.md", 1, "SKILL.md 缺少 YAML frontmatter。")
+        report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", 1, "SKILL.md 缺少 YAML frontmatter。")
     else:
         fm = m_fm.group(1)
+        m_name = re.search(r"^name:\s*(.+)$", fm, re.MULTILINE)
+        if not m_name:
+            report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", 1, "frontmatter 缺少 name。")
+        else:
+            skill_name = m_name.group(1).strip()
         m_desc = re.search(r"^description:\s*(.+)$", fm, re.MULTILINE)
         if not m_desc:
-            report.add("Skill本体同步", "FAIL", "SKILL.md", 1, "frontmatter 缺少 description。")
-        elif len(m_desc.group(1).strip()) > 1024:
-            report.add("Skill本体同步", "FAIL", "SKILL.md", 1, f"description 长度 {len(m_desc.group(1).strip())} 超出 1,024 字符。")
+            report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", 1, "frontmatter 缺少 description。")
+        else:
+            skill_desc = m_desc.group(1).strip()
+            if len(skill_desc) > 1024:
+                report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", 1, f"description 长度 {len(skill_desc)} 超出 1,024 字符。")
+            if "不用于" not in skill_desc and "排除" not in skill_desc:
+                report.add("Skill本体同步", "WARN", f"{prefix}SKILL.md", 1, "description 缺少显式负边界排除词（如“不用于...”），易引发多 Skill 抢触发。")
 
-    # Check single-install tri-check definition in SKILL.md
-    if not ("语境符" in s_text and "Non-Goals" in s_text and "粒度" in s_text):
-        report.add("Skill本体同步", "FAIL", "SKILL.md", None, "SKILL.md 缺少完整目标契合三检判定口径（单装自足性受损）。")
+    # Verify all referenced references/*.md links exist (1-level deep)
+    for ref_rel in sorted(set(re.findall(r"references/[a-zA-Z0-9._-]+\.md", s_text))):
+        if not (skill_root / ref_rel).exists():
+            report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", None, f"引用了不存在的参考文件 `{ref_rel}`。")
 
-    # Check references/deepening-guide.md if present
-    dg = skill_root / "references" / "deepening-guide.md"
-    if dg.exists():
-        dg_text, dg_lines = read_text(dg)
-        report.metrics["runtime/references/deepening-guide.md"] = {
-            "lines": len(dg_lines),
-            "chars": len(dg_text),
-            "max_line": max((len(l) for l in dg_lines), default=0),
-        }
-        if len(dg_lines) > 160:
-            report.add("Skill本体同步", "FAIL", "deepening-guide.md", None, f"行数 {len(dg_lines)} 超出 160 行软预算。")
-        if len(dg_text) > 6000:
-            report.add("Skill本体同步", "FAIL", "deepening-guide.md", None, f"字数 {len(dg_text)} 超出 6,000 字软预算。")
+    # Check all references/*.md files for 1-level depth and budgets
+    ref_dir = skill_root / "references"
+    if ref_dir.is_dir():
+        for ref_file in sorted(ref_dir.rglob("*.md")):
+            rel_parts = ref_file.relative_to(ref_dir).parts
+            if len(rel_parts) > 1:
+                report.add("Skill本体同步", "FAIL", f"{prefix}references/{'/'.join(rel_parts)}", None, "参考文件嵌套超过一层直链（违背 agentskills.io 规范）。")
+            r_text, r_lines = read_text(ref_file)
+            report.metrics[f"{prefix}references/{ref_file.name}"] = {
+                "lines": len(r_lines),
+                "chars": len(r_text),
+                "max_line": max((len(l) for l in r_lines), default=0),
+            }
+            if len(r_lines) > 160:
+                report.add("Skill本体同步", "FAIL", f"{prefix}references/{ref_file.name}", None, f"行数 {len(r_lines)} 超出 160 行软预算。")
+            if len(r_text) > 6000:
+                report.add("Skill本体同步", "FAIL", f"{prefix}references/{ref_file.name}", None, f"字数 {len(r_text)} 超出 6,000 字软预算。")
 
-        required_tokens = [
-            ("≤100", "L0 行数硬限"),
-            ("≤80", "L1 行数硬限"),
-            ("3,500", "3,500 软提醒"),
-            ("4,000", "4,000 硬拦截"),
-            ("≤6", "L1 机制表 ≤6 行"),
-            ("3–5", "只读块 3–5 条 GC"),
-            ("UNVERIFIED", "分维验收单 UNVERIFIED 态"),
-            ("四维独立", "四维独立核验"),
-            ("禁照抄", "防模板占位照抄"),
-        ]
-        for token, desc in required_tokens:
-            if token not in dg_text:
-                report.add("Skill本体同步", "FAIL", "deepening-guide.md", None, f"缺少硬参数/规则关键字 `{token}`（{desc}）。")
+    # idea-domain-grounding specific hard contract checks
+    if skill_name == "idea-domain-grounding" or (skill_name is None and (skill_root / "references" / "deepening-guide.md").exists()):
+        if not ("语境符" in s_text and "Non-Goals" in s_text and "粒度" in s_text):
+            report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", None, "SKILL.md 缺少完整目标契合三检判定口径（单装自足性受损）。")
+
+        dg = skill_root / "references" / "deepening-guide.md"
+        if dg.exists():
+            dg_text, _ = read_text(dg)
+            required_tokens = [
+                ("≤100", "L0 行数硬限"),
+                ("≤80", "L1 行数硬限"),
+                ("3,500", "3,500 软提醒"),
+                ("4,000", "4,000 硬拦截"),
+                ("≤6", "L1 机制表 ≤6 行"),
+                ("3–5", "只读块 3–5 条 GC"),
+                ("UNVERIFIED", "分维验收单 UNVERIFIED 态"),
+                ("四维独立", "四维独立核验"),
+                ("禁照抄", "防模板占位照抄"),
+            ]
+            for token, desc in required_tokens:
+                if token not in dg_text:
+                    report.add("Skill本体同步", "FAIL", f"{prefix}references/deepening-guide.md", None, f"缺少硬参数/规则关键字 `{token}`（{desc}）。")
+
+    return skill_name, skill_desc
+
+
+def check_suite_root(suite_root: Path, report: Report) -> None:
+    expected_skills = [
+        ("problem-to-idea", suite_root / "problem-to-idea" / "skill" / "problem-to-idea"),
+        ("domain-shard-grounding", suite_root / "domain-shard-grounding" / "skill" / "domain-shard-grounding"),
+        ("idea-domain-grounding", suite_root / "idea-domain-grounding-bundle" / "runtime"),
+        ("domain-evidence", suite_root / "domain-evidence" / "skill" / "domain-evidence"),
+        ("dev-continuity", suite_root / "dev-continuity" / "skill" / "dev-continuity"),
+    ]
+    seen_names: Dict[str, str] = {}
+    descs: Dict[str, str] = {}
+    for label, sdir in expected_skills:
+        if not sdir.is_dir():
+            report.add("套件全量校验", "FAIL", str(sdir), None, f"缺少运行态技能目录 `{label}`。")
+            continue
+        sname, sdesc = check_skill_root(sdir, report, label=label)
+        if sname:
+            if sname in seen_names:
+                report.add("套件全量校验", "FAIL", f"{label}/SKILL.md", 1, f"技能 name `{sname}` 与 `{seen_names[sname]}` 重复。")
+            seen_names[sname] = label
+        if sdesc:
+            descs[label] = sdesc
+
+    total_desc_chars = sum(len(v) for v in descs.values())
+    if total_desc_chars > 2500:
+        report.add("套件全量校验", "WARN", "suite-descriptions", None, f"五件套 description 常驻总长 {total_desc_chars} 字符 (>2,500 提醒，关注 Level 1 驻留税)。")
+    # Guard against over-firing generic trigger phrases duplicated across >=3 descriptions
+    for generic in ("态势调度", "智能总控", "全流程规划"):
+        hit = [k for k, v in descs.items() if generic in v]
+        if len(hit) >= 3:
+            report.add("套件全量校验", "FAIL", "suite-descriptions", None, f"泛化触发词 `{generic}` 在 ≥3 份 description 中重复出现（{hit}），存在抢触发死锁风险。")
 
 
 def format_markdown(report: Report) -> str:
@@ -732,7 +921,13 @@ def main() -> int:
         "--skill-root",
         type=str,
         default=None,
-        help="Optional path to runtime skill directory containing SKILL.md and references/.",
+        help="Optional path to a runtime skill directory containing SKILL.md and references/.",
+    )
+    parser.add_argument(
+        "--suite-root",
+        type=str,
+        default=None,
+        help="Optional path to the 5-skill suite repository root to validate all 5 runtime skills.",
     )
     parser.add_argument(
         "--json",
@@ -741,11 +936,11 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if not args.grounding_dir and not args.skill_root:
+    if not args.grounding_dir and not args.skill_root and not args.suite_root:
         parser.print_help(sys.stderr)
         return 2
 
-    target_desc = args.grounding_dir or args.skill_root
+    target_desc = args.grounding_dir or args.skill_root or args.suite_root
     report = Report(target=target_desc)
     dims: List[str] = []
 
@@ -764,6 +959,14 @@ def main() -> int:
             return 2
         dims.append("Skill本体同步")
         check_skill_root(sdir, report)
+
+    if args.suite_root:
+        rdir = Path(args.suite_root)
+        if not rdir.is_dir():
+            print(f"Error: suite_root not found: {rdir}", file=sys.stderr)
+            return 2
+        dims.extend(["Skill本体同步", "套件全量校验"])
+        check_suite_root(rdir, report)
 
     # Always reserve semantic/runtime checks as UNVERIFIED for LLM/human verification
     report.dimensions["P0 跨轮非回归语义审"] = "UNVERIFIED"

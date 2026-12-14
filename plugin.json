@@ -1,12 +1,12 @@
 {
   "name": "idea-domain-grounding",
-  "description": "从模糊改进点到跨学科落地的轻量研发构思与连续性套件（四主干 + 可选重度跨界冲撞外挂）：problem-to-idea（对话深化认识与设想成形）+ domain-shard-grounding（可选外挂：≥3 异质硬域 1-Hop 按域并行冲撞与反平滑冲突汇总，三态宿主分流与三路准出）+ idea-domain-grounding（领域识别、降维与 AI 上下文基座固化，支持直吸上游 4 槽与冲撞 5 槽、含伪清晰拦截/微标本/Spike-First 与 P0 非回归核验）+ domain-evidence（主服务建基定向查证与 EV-xx 证据记录，兼接专业工程非 Git 受控项定制）+ dev-continuity（落地迭代期的现行设计快照、Git 方案演化摘要、工程踩坑固化与跨窗口无缝交接，采用通用/专业双分区与 RUNBOOK 第 0 节受控项契约）。",
-  "version": "1.6.0",
+  "description": "从模糊改进点到跨学科有机生长的轻量纯 Markdown 研发协作五件套（v2.0 全套主文件 ≤6,000 字，长模板一层直链外置）：problem-to-idea（对话深化认识、中途撞碎重返与三路分流）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞引擎：≥3硬域排雷 / 1–2域高返工双路互斥推演 / 中途卡死单洁净室代理破旧锚）+ idea-domain-grounding（全周期双文件基座 *-truth.md 稳固真值 + 二态 *-route.md 现行路线、显式换轨清场、深化期 L0/L1 与 validate_grounding.py --suite-root 全套校验）+ domain-evidence（建基查证、冲撞生死点 L2→L1 升格、换轨证据一刀切分拣与非 Git 受控项定制）+ dev-continuity（稳态现行快照/Git 演化/跨窗交接与 L0 换轨新分支整块清场协议）。",
+  "version": "2.0.0",
   "suggestedPrompts": [
-    "我日常有个一直觉得别扭想改进的点，但还没想清该怎么做，陪我一起深挖一下",
-    "我有个跨好几个硬专业、水太深怕返工的复杂设想，先用 domain-shard-grounding 分域摸底把约束打架和死穴撞出来",
-    "我已经有了一个跨领域小工具的大致设想，帮我理清涉及的专业领域、做降维并建 AI 上下文基座",
-    "帮我核实当前领域基座里的待验证假设与关键黑盒工具能力，输出可溯源的 EV-xx 证据卡",
-    "帮我按 dev-continuity 核对当前 Git 仓库现状，整理现行设计快照、方案演化摘要或新窗口交接单"
+    "我日常有个一直觉得别扭想改进的点，或者做到一半撞墙了，用 problem-to-idea 陪我深挖真问题",
+    "我这个设想跨多个硬专业（或有两条大路线拿不准 / 越改越像缝合怪），用 domain-shard-grounding 做隔离冲撞把冲突和破局新路撞出来",
+    "我已经有了一个跨领域设想，帮我用 idea-domain-grounding 理清领域、做降维并建立 truth + route 双层基座",
+    "帮我用 domain-evidence 核实当前基座或冲撞简报里的生死卡点，输出可溯源的 L1 EV-xx 证据卡",
+    "帮我按 dev-continuity 核对当前 Git 仓库现状，更新设计快照/演化摘要、生成交接单，或切新分支执行整块换轨清场"
   ]
 }
