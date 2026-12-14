@@ -42,7 +42,7 @@ golden_cases:
     forbidden: "借瘦身删模板声明或漏传硬参数、用固定字面标签充填槽诱发照抄、建多层引用或硬编码 ../ 父路径导致单装断链"
   - id: GC-SKL-02
     input: "优化五件套 description 提升触发精度"
-    expected: "保留 name 不变、≤1,024 字符，涵盖口语正向并明示五件套互斥负边界（排除模糊痛点→problem-to-idea、未拍板缝合怪破锚/多域冲撞→domain-shard-grounding、一手查证→domain-evidence、Git 演进清场→dev-continuity 与纯编码规范/直接动工）"
+    expected: "保留 name 不变、≤1,024 字符，涵盖口语正向并明示五件套互斥负边界（排除模糊痛点/伪清晰→problem-to-idea、未拍板缝合怪破锚/多域冲撞→domain-shard-grounding、一手查证→domain-evidence、Git 演进清场→dev-continuity 与纯编码风格规范/全仓 AGENTS.md 综述）"
     forbidden: "修改 name、在 ≥3 份 description 塞泛化态势词引发抢触发，或仅用无关简单负例测试"
   - id: GC-SKL-03
     input: "完成 SKILL.md 与 references/ 修订后准备验收发布"

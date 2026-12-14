@@ -909,8 +909,13 @@ def check_agents_shell(agents_path: Path, report: Report) -> None:
         report.add("常驻微壳校验", "FAIL", label, None, f"常驻壳字符数 {len(block)} 超出 800 字硬上限（防 EV-03 膨胀）。")
     if "├──" in block or "└──" in block:
         report.add("常驻微壳校验", "FAIL", label, None, "常驻壳疑似混入全仓目录树概览（违背 EV-03 红线）。")
-    if agents_path.name.lower() == "agents.md" and (re.search(r"<(?!!--)[^>]+>", block) or "*-route.md" in block or "*-truth.md" in block):
-        report.add("常驻微壳校验", "FAIL", label, None, "项目 AGENTS.md 常驻壳残留未替换占位符（`<...>` 或 `*-route.md`），请填入真实路径。")
+    if agents_path.name.lower() in ("agents.md", "claude.md") and (
+        re.search(r"<(?!!--)[^>]+>", block)
+        or "*-route.md" in block
+        or "*-truth.md" in block
+        or "*-map.md" in block
+    ):
+        report.add("常驻微壳校验", "FAIL", label, None, "项目常驻壳残留未替换占位符（`<...>` 或 `*-truth/route/map.md`），请填入真实路径。")
 
 
 def check_suite_root(suite_root: Path, report: Report) -> None:
