@@ -1,6 +1,6 @@
 {
   "name": "idea-domain-grounding",
-  "description": "从模糊改进点到跨学科有机生长的轻量纯 Markdown 研发协作五件套（v2.0 全套主文件 ≤6,000 字，长模板一层直链外置）：problem-to-idea（对话深化认识、中途撞碎重返与三路分流）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞引擎：≥3硬域排雷 / 1–2域高返工双路互斥推演 / 中途卡死单洁净室代理破旧锚）+ idea-domain-grounding（全周期双文件基座 *-truth.md 稳固真值 + 二态 *-route.md 现行路线、显式换轨清场、深化期 L0/L1 与 validate_grounding.py --suite-root 全套校验）+ domain-evidence（建基查证、冲撞生死点 L2→L1 升格、换轨证据一刀切分拣与非 Git 受控项定制）+ dev-continuity（稳态现行快照/Git 演化/跨窗交接与 L0 换轨新分支整块清场协议）。",
+  "description": "从模糊改进点到跨学科有机生长的轻量纯 Markdown 研发协作五件套（v2.0 全套主文件 ≤6,000 字，长模板一层直链外置）：problem-to-idea（对话深化认识、前提失效重返与三路分流）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞引擎：≥3硬域排雷 / 1–2域高返工双路互斥推演 / 中途卡死单洁净室代理破旧锚）+ idea-domain-grounding（早期双文件 *-truth.md 稳固真值 + 二态 *-route.md 现行路线、深化期自动收编入 L0/L1 防双写、换轨退轻态重生 5 步闭环与 validate_grounding.py --suite-root 全套校验）+ domain-evidence（建基查证、冲撞生死点 L2→L1 升格、换轨证据分拣与新路线续编 EV-xx、非 Git 受控项定制）+ dev-continuity（稳态现行快照/Git 演化/跨窗交接与 L0 换轨新分支受控实验、黑盒同尺裁决及三因退场协议）。",
   "version": "2.0.0",
   "suggestedPrompts": [
     "我日常有个一直觉得别扭想改进的点，或者做到一半撞墙了，用 problem-to-idea 陪我深挖真问题",

@@ -425,7 +425,17 @@ def check_grounding_dir(grounding_dir: Path, report: Report) -> None:
                 "FAIL",
                 tf.name,
                 1,
-                "深化期目录同时存在 L0 (*-map.md) 与早期真值基座 (*-truth.md)，构成双真值源风险；请并入 L0 后清理旧 *-truth.md。",
+                "深化期目录同时存在 L0 (*-map.md) 与早期真值基座 (*-truth.md)，构成双真值源风险；升格深化期须并入 L0 后清理旧 *-truth.md。",
+            )
+
+    if route_files and map_files:
+        for rf in route_files:
+            report.add(
+                "结构与预算",
+                "FAIL",
+                rf.name,
+                1,
+                "深化期目录同时存在 L0 (*-map.md) 与早期路线卡 (*-route.md)，构成路线字段双写风险；升格深化期须自动收编入 L0/L1 并清理旧 *-route.md（换轨时再退回双文件）。",
             )
 
     if legacy_stubs and map_files:
@@ -742,10 +752,6 @@ def check_grounding_dir(grounding_dir: Path, report: Report) -> None:
                     s3[0] + 1 if s3 else None,
                     f"专属锁定约束 {inv} 在本 L1 第 2/3 节中无显式编号引用或 `[待承接/PEND-xx]` 标注，请核验是否已在 ACT 实质承接（防止约束悬空）。",
                 )
-
-    # Optional deepening-stage *-route.md whitelist validation
-    for rf in route_files:
-        _check_route_file(rf, report, ev_refs_from_docs)
 
     _check_evidence_and_decisions(ev_files, dec_files, ev_refs_from_docs, report)
 
