@@ -211,6 +211,18 @@ def _check_route_file(route_path: Path, report: Report, ev_refs_from_docs: Dict[
         if line.strip().startswith("|"):
             for ev in re.findall(r"\bEV-\d{2}\b", line):
                 ev_refs_from_docs.setdefault(ev, set()).add(f"{route_path.name}:L{idx}")
+    sec_def = find_section_range(r_lines, "5.")
+    if sec_def and ("暂不做" in r_lines[sec_def[0]] or "Deferred" in r_lines[sec_def[0]]):
+        for i in range(sec_def[0] + 1, sec_def[1]):
+            s = r_lines[i].strip()
+            if s.startswith("- ") and not re.search(r"(重访|条件|当|里程碑|指标|约束)", s):
+                report.add(
+                    "防照抄与格式",
+                    "WARN",
+                    route_path.name,
+                    i + 1,
+                    "Deferred（本阶段暂不做）条目建议附 1 句明确重访触发条件，防止沦为僵尸清单。",
+                )
 
 
 def _check_evidence_and_decisions(
@@ -777,6 +789,23 @@ def check_skill_root(skill_root: Path, report: Report, label: Optional[str] = No
     if "../" in s_text:
         report.add("Skill本体同步", "FAIL", f"{prefix}SKILL.md", None, "SKILL.md 存在 `../` 跨 skill 父路径硬编码（单装会断链）。")
 
+    # Body single-line wall warning (skip YAML frontmatter)
+    fm_end_idx = 0
+    if s_lines and s_lines[0].strip() == "---":
+        for idx in range(1, len(s_lines)):
+            if s_lines[idx].strip() == "---":
+                fm_end_idx = idx + 1
+                break
+    for idx in range(fm_end_idx, len(s_lines)):
+        if len(s_lines[idx]) > 240:
+            report.add(
+                "Skill本体同步",
+                "WARN",
+                f"{prefix}SKILL.md",
+                idx + 1,
+                f"正文单行长度 {len(s_lines[idx])} 字 (>240 字长墙提醒，建议拆分为短条目防指令稀释)。",
+            )
+
     skill_name: Optional[str] = None
     skill_desc: Optional[str] = None
     m_fm = re.match(r"^---\n(.*?)\n---", s_text, re.DOTALL)
@@ -846,6 +875,42 @@ def check_skill_root(skill_root: Path, report: Report, label: Optional[str] = No
                     report.add("Skill本体同步", "FAIL", f"{prefix}references/deepening-guide.md", None, f"缺少硬参数/规则关键字 `{token}`（{desc}）。")
 
     return skill_name, skill_desc
+
+
+def check_agents_shell(agents_path: Path, report: Report) -> None:
+    text, lines = read_text(agents_path)
+    start_m = "<!-- idg-partner-shell:start -->"
+    end_m = "<!-- idg-partner-shell:end -->"
+    has_s, has_e = start_m in text, end_m in text
+    if has_s != has_e:
+        report.add("常驻微壳校验", "FAIL", agents_path.name, None, "常驻壳起止标记未成对出现（缺少 start 或 end 标记）。")
+        return
+    if has_s and has_e:
+        s_idx = text.index(start_m)
+        e_idx = text.index(end_m)
+        if e_idx < s_idx:
+            report.add("常驻微壳校验", "FAIL", agents_path.name, None, "常驻壳 end 标记出现在 start 标记之前。")
+            return
+        block = text[s_idx : e_idx + len(end_m)]
+        b_lines = block.splitlines()
+        label = f"{agents_path.name}[idg-partner-shell]"
+    else:
+        block = text
+        b_lines = lines
+        label = agents_path.name
+    report.metrics[label] = {
+        "lines": len(b_lines),
+        "chars": len(block),
+        "max_line": max((len(l) for l in b_lines), default=0),
+    }
+    if len(b_lines) > 25:
+        report.add("常驻微壳校验", "FAIL", label, None, f"常驻壳行数 {len(b_lines)} 超出 25 行硬上限（防 EV-03 膨胀）。")
+    if len(block) > 800:
+        report.add("常驻微壳校验", "FAIL", label, None, f"常驻壳字符数 {len(block)} 超出 800 字硬上限（防 EV-03 膨胀）。")
+    if "├──" in block or "└──" in block:
+        report.add("常驻微壳校验", "FAIL", label, None, "常驻壳疑似混入全仓目录树概览（违背 EV-03 红线）。")
+    if agents_path.name.lower() == "agents.md" and (re.search(r"<(?!!--)[^>]+>", block) or "*-route.md" in block or "*-truth.md" in block):
+        report.add("常驻微壳校验", "FAIL", label, None, "项目 AGENTS.md 常驻壳残留未替换占位符（`<...>` 或 `*-route.md`），请填入真实路径。")
 
 
 def check_suite_root(suite_root: Path, report: Report) -> None:
@@ -936,17 +1001,23 @@ def main() -> int:
         help="Optional path to the 5-skill suite repository root to validate all 5 runtime skills.",
     )
     parser.add_argument(
+        "--agents-md",
+        type=str,
+        default=None,
+        help="Optional path to a project AGENTS.md to validate the ≤25-line/≤800-char idg-partner-shell block.",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Output machine-readable JSON instead of Markdown.",
     )
     args = parser.parse_args()
 
-    if not args.grounding_dir and not args.skill_root and not args.suite_root:
+    if not args.grounding_dir and not args.skill_root and not args.suite_root and not args.agents_md:
         parser.print_help(sys.stderr)
         return 2
 
-    target_desc = args.grounding_dir or args.skill_root or args.suite_root
+    target_desc = args.grounding_dir or args.skill_root or args.suite_root or args.agents_md
     report = Report(target=target_desc)
     dims: List[str] = []
 
@@ -973,6 +1044,14 @@ def main() -> int:
             return 2
         dims.extend(["Skill本体同步", "套件全量校验"])
         check_suite_root(rdir, report)
+
+    if args.agents_md:
+        apath = Path(args.agents_md)
+        if not apath.is_file():
+            print(f"Error: agents_md not found: {apath}", file=sys.stderr)
+            return 2
+        dims.append("常驻微壳校验")
+        check_agents_shell(apath, report)
 
     # Always reserve semantic/runtime checks as UNVERIFIED for LLM/human verification
     report.dimensions["P0 跨轮非回归语义审"] = "UNVERIFIED"

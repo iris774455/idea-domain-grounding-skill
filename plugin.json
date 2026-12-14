@@ -1,12 +1,12 @@
 {
   "name": "idea-domain-grounding",
-  "description": "从模糊改进点到跨学科有机生长的轻量纯 Markdown 研发协作五件套（v2.0 全套主文件 ≤6,000 字，长模板一层直链外置）：problem-to-idea（对话深化认识、前提失效重返与三路分流）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞引擎：≥3硬域排雷 / 1–2域高返工双路互斥推演 / 中途卡死单洁净室代理破旧锚）+ idea-domain-grounding（早期双文件 *-truth.md 稳固真值 + 二态 *-route.md 现行路线、深化期自动收编入 L0/L1 防双写、换轨退轻态重生 5 步闭环与 validate_grounding.py --suite-root 全套校验）+ domain-evidence（建基查证、冲撞生死点 L2→L1 升格、换轨证据分拣与新路线续编 EV-xx、非 Git 受控项定制）+ dev-continuity（稳态现行快照/Git 演化/跨窗交接与 L0 换轨新分支受控实验、黑盒同尺裁决及三因退场协议）。",
-  "version": "2.0.0",
+  "description": "面向个人与小团队的主动专业研发协作五件套（v3.0 全套主文件再瘦身至 3,000–4,500 字，低频协议下沉一层直链 references/）：problem-to-idea（对话深化真问题、主动点出盲区与三态映射）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞：≥3 硬域排雷 / 高返工双路推演 / 中途卡死或排障 2 败升阶单洁净室破旧锚）+ idea-domain-grounding（双层三态基座 truth+route+Deferred、方案综合 4 锚点、按可逆性分层废固定提问配额、首切片直推落地与可选 ≤25 行项目 AGENTS.md 常驻壳）+ domain-evidence（探索未知域 / 方案桥接 / 硬事实冲 L1 / 疑难故障溯源四类调研与换轨分拣）+ dev-continuity（最小切片达标即停、2 败回滚排障升阶阶梯、≤8 行目标推进卡、跨窗交接与留任黑盒裁判的分支换轨协议）。",
+  "version": "3.0.0",
   "suggestedPrompts": [
     "我日常有个一直觉得别扭想改进的点，或者做到一半撞墙了，用 problem-to-idea 陪我深挖真问题",
-    "我这个设想跨多个硬专业（或有两条大路线拿不准 / 越改越像缝合怪），用 domain-shard-grounding 做隔离冲撞把冲突和破局新路撞出来",
-    "我已经有了一个跨领域设想，帮我用 idea-domain-grounding 理清领域、做降维并建立 truth + route 双层基座",
-    "帮我用 domain-evidence 核实当前基座或冲撞简报里的生死卡点，输出可溯源的 L1 EV-xx 证据卡",
-    "帮我按 dev-continuity 核对当前 Git 仓库现状，更新设计快照/演化摘要、生成交接单，或切新分支执行整块换轨清场"
+    "我这个设想跨多个硬专业（或有两条大路线拿不准 / 连修像缝合怪），用 domain-shard-grounding 做隔离冲撞把冲突和破局新路撞出来",
+    "我已经有了一个跨领域设想，帮我用 idea-domain-grounding 理清领域、综合方案、建双层基座并确定首期最小切片",
+    "帮我用 domain-evidence 探索这个领域的成熟范式与死胡同，或核实基座/排障里的关键生死卡点",
+    "帮我按 dev-continuity 核对当前仓库现状、按阶段目标推进最小切片、遇到反复报错执行回滚升阶，或切新分支执行留任裁判的换轨"
   ]
 }

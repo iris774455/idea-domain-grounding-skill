@@ -18,6 +18,7 @@
 | `EV-10` | `IF-05` / `INV-04` / `ACT-REQ-01` | 证伪 | **L1**（真实实测） | 有效·已吸纳 | 探索期早升L0/L1且裸跑合成实验致交付形态脱节与升维受限 |
 | `EV-11` | `INV-01` / `INV-02` / `ACT-REQ-04` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 对话直抛黑话致猜题盖章，已立人机双语隔离 |
 | `EV-12` | `IF-05` / `INV-04` / `INV-07` / `ACT-REQ-01` / `ACT-REQ-04` / `ACT-SKL-01` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 单层锁死致中途换轨难且主文件超预算，升级双层与全套瘦身 |
+| `EV-13` | `IF-05` / `INV-01` / `INV-02` / `INV-04` / `INV-07` / `ACT-REQ-01` / `ACT-REQ-04` / `ACT-SKL-01` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 176禁令+6份换轨+余353字+执行真空，改减法下沉+常驻壳+去配额 |
 
 ## 证据卡片记录
 
@@ -80,5 +81,10 @@
 - **锚点**：2026-12-14 在分支 `feat/dual-layer-organic-evolution` 对五件套全仓检索与脚本实测证实：① `problem-to-idea`/`domain-evidence`/`dev-continuity` 与拓扑图对 `domain-shard-grounding` 零提及（单向孤岛），且全套缺正式换轨清场通道；② 按 `validate_grounding.py` 全字符尺，原 `idea-domain-grounding/SKILL.md` 5,966 字（余34字）、`deepening-guide.md` 5,975 字（余25字）、`domain-evidence/SKILL.md` 7,256 字、`dev-continuity/SKILL.md` 9,995 字已逼近或超出 6,000 硬限 @ `suite-evolution/suite-organic-evolution-evidence.md`（语境：2026-12-14 `main` @ `cfd426a` 全仓实测）
 - **反例/边界**：全套下沉长模板至 `references/templates.md` 会在原单文件 Skill 增加 1 份一层直链参考文件，纯手贴聊天窗宿主须按需附模板；换轨新分支清场需守短周期垂直切片合并防长寿分支。
 - **基座建议**：`[契合三检：语境=直击五件套探索早锁、换轨缝合怪与主文件超限痛点，符W / 代价=全套统一双文件与模板下沉一层直链，守单装独立与零三方依赖不撞Non-Goals / 粒度=同步升级 L0 IF-05/INV-04/INV-07、3份 L1、5个运行态 Skill 与 validate_grounding.py --suite-root]` -> 按 `DEC-07` 落地全套 v2.0 升级并经静态脚本+独立语义核验。（已落地：L0、3 份 L1、5 模块运行态与 `validate_grounding.py`）
+
+#### `EV-13` | 证伪 | **L1**（本地实测） | 有效·已吸纳 | 2026-12-14 | 关联：`IF-05`, `INV-01`, `INV-02`, `INV-04`, `INV-07`, `ACT-REQ-01`, `ACT-REQ-04`, `ACT-SKL-01`
+- **锚点**：2026-12-14 对 `main` @ `f276f5c` 全套运行态实测证伪“补齐防守红线+换轨即成主动专业合作者”假设：① 9 份运行态含 176 处负向禁令词（5 主文件占 116 处）、6 份重复换轨拷贝，致 `dev-continuity/SKILL.md` 5,647 字（仅余 353 字）、`domain-evidence/SKILL.md` 最长单行 532 字；② 5 份 `description` 全排日常编码形成 80% 施工期无 Skill 驻留真空；③ `problem-to-idea/SKILL.md:53` 将全部放弃方向硬映射进 `*-truth.md Non-Goals` 混同永久底线与阶段暂不做 @ `suite-evolution/suite-organic-evolution-evidence.md`（`EV-07`；语境：2026-12-14 `main` @ `f276f5c` 本地实测）
+- **反例/边界**：废除机械提问配额与内政请示绝不可松动 `EV-07`/`EV-11` 的价值/品味微标本与模糊“确认”禁代拍红线；新增可选 `AGENTS.md` 常驻壳须严控 ≤25 行/800 字防撞 `EV-03`。
+- **基座建议**：`[契合三检：语境=直击主文件预算紧绷、审批疲劳与执行期真空，符W / 代价=低频换轨与双分区下沉一层直链 references/ 并增可选 ≤25 行常驻壳，不增第 6 Skill 不撞 Non-Goals / 粒度=按 DEC-08 升级 L0/L1、5 模块运行态、脚本与开发态 evals]` -> 按 `DEC-08` 落地 v3.0 升级并过静态脚本+独立 P0 非回归+真实宿主 E2E 盲测。（已落地：L0、L1、5 模块运行态）
 
 > **底线重申**: 禁止以搜索综述冒充 `L1`、禁止将循环转述算独立印证、禁止把不可达误判为 `证伪`、禁止保留已失效旧卡正文造成模型串扰（推翻必压为 1 行墓碑），禁止越界修改基座正文。
