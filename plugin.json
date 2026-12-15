@@ -1,7 +1,7 @@
 {
   "name": "idea-domain-grounding",
-  "description": "面向个人与小团队的主动专业研发协作五件套（v3.0.1 主文件较 v2.0 再瘦 16.5% 至 3,003–4,816 字，低频协议下沉一层直链 references/）：problem-to-idea（对话深化真问题、主动点出盲区与三态映射）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞：≥3 硬域排雷 / 高返工双路推演 / 中途卡死或排障复盘升阶单洁净室破旧锚）+ idea-domain-grounding（双层三态基座 truth+route+Deferred、方案综合 4 锚点、三层授权废固定提问配额、首切片直推与可选 ≤25 行项目 AGENTS.md 常驻壳）+ domain-evidence（探索未知域 / 方案桥接 / 硬事实冲 L1 / 疑难故障溯源四类调研与换轨分拣）+ dev-continuity（最小切片达标即停、2 败护脏分层复盘阶梯、≤8 行目标推进卡含止损触发、跨窗交接与留任黑盒裁判的分支换轨协议）。",
-  "version": "3.0.1",
+  "description": "面向个人与小团队的主动专业研发协作五件套（v3.0.2 在 v3.0.1 瘦身骨架上补齐抗长程漂移加固）：problem-to-idea（对话深化真问题、主动点出盲区与三态映射）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞与反保旧累加偏心）+ idea-domain-grounding（双层三态基座 truth+route+Deferred、探索暂定满2轮强制结算闸、单源禁双写、三层授权与 ≤25 行/≤800 字抗 Compaction 常驻壳）+ domain-evidence（探索/桥接/硬事实/故障四类调研与换轨分拣）+ dev-continuity（最小切片达标即停、2败及全绿连叠/主线受疑分层复盘、首轮缺Git建基、运行态一致交接与留任裁判换轨协议）。",
+  "version": "3.0.2",
   "suggestedPrompts": [
     "我日常有个一直觉得别扭想改进的点，或者做到一半撞墙了，用 problem-to-idea 陪我深挖真问题",
     "我这个设想跨多个硬专业（或有两条大路线拿不准 / 连修像缝合怪），用 domain-shard-grounding 做隔离冲撞把冲突和破局新路撞出来",

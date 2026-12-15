@@ -61,7 +61,7 @@ flowchart TD
     └── scripts/
 ```
 
-其他四个目录保留原名，和 `idea-domain-grounding/` 并列。找不到技能时，先检查 `SKILL.md` 是否多套了一层目录。`grounding/`、`dev-context/`、`suite-evolution/` 和 `evals/` 是维护资料，不用安装。
+其他四个目录保留原名，和 `idea-domain-grounding/` 并列。找不到技能时，先检查 `SKILL.md` 是否多套了一层目录。**请把技能实际安装到宿主或项目的 Skills 目录，不要靠跨工作区外部路径引用**——否则超长对话触发上下文压缩后宿主难以自动重挂载，且 `validate_grounding.py` 会被跨目录沙箱拦截。`grounding/`、`dev-context/`、`suite-evolution/` 和 `evals/` 是维护资料，不用安装。
 
 ## 看交接实例
 
@@ -115,12 +115,14 @@ flowchart TD
 </details>
 
 <details>
-<summary>维护与验证 · v3.0.1</summary>
+<summary>维护与验证 · v3.0.2</summary>
 
-查看[触发场景](evals/trigger-eval.md)、[端到端任务](evals/e2e-behavioral-tasks.md)和[设计演进记录](suite-evolution/)。修改套件后，在仓库根目录运行静态检查：
+查看[触发场景](evals/trigger-eval.md)、[端到端任务](evals/e2e-behavioral-tasks.md)和[设计演进记录](suite-evolution/)。修改套件或检查目标项目运行态一致性时，运行静态检查：
 
 ```bash
 python idea-domain-grounding-bundle/runtime/scripts/validate_grounding.py --suite-root .
 ```
+
+也可针对单个项目额外传入 `--agents-md AGENTS.md --handoff-md HANDOFF.md`，校验常驻微壳预算、路线与交接单运行态是否矛盾，以及是否已初始化 Git 基线。
 
 </details>

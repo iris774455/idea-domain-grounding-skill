@@ -918,6 +918,120 @@ def check_agents_shell(agents_path: Path, report: Report) -> None:
         report.add("常驻微壳校验", "FAIL", label, None, "项目常驻壳残留未替换占位符（`<...>` 或 `*-truth/route/map.md`），请填入真实路径。")
 
 
+def check_handoff_consistency(
+    handoff_path: Path, grounding_dir: Optional[Path], report: Report
+) -> None:
+    text, lines = read_text(handoff_path)
+    report.metrics[handoff_path.name] = {
+        "lines": len(lines),
+        "chars": len(text),
+        "max_line": max((len(l) for l in lines), default=0),
+    }
+    if len(lines) > 80:
+        report.add(
+            "运行态一致性",
+            "FAIL",
+            handoff_path.name,
+            None,
+            f"HANDOFF.md 行数 {len(lines)} 超出 80 行预算上限。",
+        )
+
+    header = "\n".join(lines[:15])
+    state_hits = [
+        tag
+        for tag, kw in (
+            ("pivot", "换轨新分支清场中"),
+            ("exploratory", "探索暂定迭代中"),
+            ("steady", "稳态演进"),
+        )
+        if kw in header
+    ]
+    if len(state_hits) > 1:
+        h_state = "ambiguous"
+        report.add(
+            "运行态一致性",
+            "FAIL",
+            handoff_path.name,
+            None,
+            f"顶部同时出现多个运行态标签（{state_hits}），疑似残留未替换的三选一模板占位符。",
+        )
+    elif len(state_hits) == 1:
+        h_state = state_hits[0]
+    else:
+        h_state = "unknown"
+        report.add(
+            "运行态一致性",
+            "WARN",
+            handoff_path.name,
+            None,
+            "顶部未检测到标准运行态声明（[探索暂定迭代中] / [稳态演进] / [换轨新分支清场中]）。",
+        )
+
+    # Check route.md vs HANDOFF.md state consistency
+    search_dirs: List[Path] = []
+    if grounding_dir is not None and grounding_dir.is_dir():
+        search_dirs.append(grounding_dir)
+    else:
+        for cand in (handoff_path.parent / "grounding", handoff_path.parent):
+            if cand.is_dir():
+                search_dirs.append(cand)
+
+    route_files: List[Path] = []
+    seen_rf: Set[Path] = set()
+    for d in search_dirs:
+        for rf in sorted(d.glob("*-route.md")):
+            rp = rf.resolve()
+            if rp not in seen_rf:
+                seen_rf.add(rp)
+                route_files.append(rf)
+
+    for rf in route_files:
+        _, r_lines = read_text(rf)
+        status_lines = [l for l in r_lines[:15] if "路线状态" in l]
+        r_status_src = "\n".join(status_lines) if status_lines else "\n".join(r_lines[:5])
+        has_exp = "探索暂定" in r_status_src
+        has_locked = "已锁定" in r_status_src
+        if has_exp and has_locked:
+            report.add(
+                "运行态一致性",
+                "FAIL",
+                rf.name,
+                None,
+                "路线状态行同时出现 `探索暂定` 与 `已锁定`，疑似残留未替换的二态模板占位符。",
+            )
+            continue
+        is_exp = has_exp and not has_locked
+        is_locked = has_locked and not has_exp
+        if is_exp and h_state == "steady":
+            report.add(
+                "运行态一致性",
+                "FAIL",
+                handoff_path.name,
+                None,
+                f"路线卡 `{rf.name}` 仍标 `[探索暂定]`，但 `{handoff_path.name}` 标为 `[稳态演进]`（状态矛盾；满 2 轮实质迭代请结算转正，或同步标 `[探索暂定迭代中]`）。",
+            )
+        elif is_locked and h_state == "exploratory":
+            report.add(
+                "运行态一致性",
+                "WARN",
+                handoff_path.name,
+                None,
+                f"路线卡 `{rf.name}` 已转 `[已锁定]`，建议将 `{handoff_path.name}` 运行态同步更新为 `[稳态演进]`。",
+            )
+
+    # Check whether the workspace has initialized Git baseline (.git dir or worktree file)
+    cur = handoff_path.resolve().parent
+    has_git = any((p / ".git").exists() for p in [cur, *cur.parents])
+    if not has_git:
+        report.add(
+            "运行态一致性",
+            "WARN",
+            handoff_path.name,
+            None,
+            "未在项目目录及其父目录检测到 `.git`，建议首轮落地前确认执行 `git init` 建立版本基线（非 Git 场景请明示降级）。",
+        )
+
+
 def check_suite_root(suite_root: Path, report: Report) -> None:
     expected_skills = [
         ("problem-to-idea", suite_root / "problem-to-idea" / "skill" / "problem-to-idea"),
@@ -948,6 +1062,23 @@ def check_suite_root(suite_root: Path, report: Report) -> None:
         hit = [k for k, v in descs.items() if generic in v]
         if len(hit) >= 3:
             report.add("套件全量校验", "FAIL", "suite-descriptions", None, f"泛化触发词 `{generic}` 在 ≥3 份 description 中重复出现（{hit}），存在抢触发死锁风险。")
+
+    # Validate embedded template A-3 AGENTS.md shell stays within <=25 lines / <=800 chars
+    idg_tpl = suite_root / "idea-domain-grounding-bundle" / "runtime" / "references" / "templates.md"
+    if idg_tpl.is_file():
+        tpl_text, _ = read_text(idg_tpl)
+        s_m, e_m = "<!-- idg-partner-shell:start -->", "<!-- idg-partner-shell:end -->"
+        if s_m in tpl_text and e_m in tpl_text:
+            block = tpl_text[tpl_text.index(s_m) : tpl_text.index(e_m) + len(e_m)]
+            b_lines = block.splitlines()
+            if len(b_lines) > 25 or len(block) > 800:
+                report.add(
+                    "套件全量校验",
+                    "FAIL",
+                    "idea-domain-grounding/references/templates.md",
+                    None,
+                    f"模板 A-3 常驻壳本身超限（{len(b_lines)} 行 / {len(block)} 字，硬限 ≤25 行且 ≤800 字）。",
+                )
 
 
 def format_markdown(report: Report) -> str:
@@ -1012,20 +1143,39 @@ def main() -> int:
         help="Optional path to a project AGENTS.md to validate the ≤25-line/≤800-char idg-partner-shell block.",
     )
     parser.add_argument(
+        "--handoff-md",
+        type=str,
+        default=None,
+        help="Optional path to a project HANDOFF.md to validate <=80 lines, route/handoff state consistency, and .git baseline.",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Output machine-readable JSON instead of Markdown.",
     )
     args = parser.parse_args()
 
-    if not args.grounding_dir and not args.skill_root and not args.suite_root and not args.agents_md:
+    if (
+        not args.grounding_dir
+        and not args.skill_root
+        and not args.suite_root
+        and not args.agents_md
+        and not args.handoff_md
+    ):
         parser.print_help(sys.stderr)
         return 2
 
-    target_desc = args.grounding_dir or args.skill_root or args.suite_root or args.agents_md
+    target_desc = (
+        args.grounding_dir
+        or args.skill_root
+        or args.suite_root
+        or args.agents_md
+        or args.handoff_md
+    )
     report = Report(target=target_desc)
     dims: List[str] = []
 
+    gdir: Optional[Path] = None
     if args.grounding_dir:
         gdir = Path(args.grounding_dir)
         if not gdir.is_dir():
@@ -1057,6 +1207,14 @@ def main() -> int:
             return 2
         dims.append("常驻微壳校验")
         check_agents_shell(apath, report)
+
+    if args.handoff_md:
+        hpath = Path(args.handoff_md)
+        if not hpath.is_file():
+            print(f"Error: handoff_md not found: {hpath}", file=sys.stderr)
+            return 2
+        dims.append("运行态一致性")
+        check_handoff_consistency(hpath, gdir, report)
 
     # Always reserve semantic/runtime checks as UNVERIFIED for LLM/human verification
     report.dimensions["P0 跨轮非回归语义审"] = "UNVERIFIED"
