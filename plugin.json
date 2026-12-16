@@ -1,6 +1,6 @@
 {
   "name": "idea-domain-grounding",
-  "description": "面向个人与小团队的主动专业研发协作五件套（v3.0.3 在 v3.0.2 抗长程漂移上补齐领域证据与交付验收排歧及新鲜度闭环）：problem-to-idea（对话深化真问题、主动点出盲区与三态映射）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞与反保旧累加偏心）+ idea-domain-grounding（双层三态基座、探索暂定满2轮结算闸、单源禁双写、L1按问题域切分、跨窗术语收敛与 ≤25 行常驻壳）+ domain-evidence（四类调研、EV≠交付验收硬排歧与换轨分拣）+ dev-continuity（最小切片达标即停、HANDOFF验收带@sha判新鲜度、2败及全绿连叠复盘、运行态一致交接与留任裁判换轨协议）。",
+  "description": "面向个人与小团队的主动专业研发协作五件套（v3.0.3 在 v3.0.2 抗长程漂移上补齐领域证据与交付验收排歧及按相关变更判新鲜度闭环）：problem-to-idea（对话深化真问题、主动点出盲区与三态映射）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞与反保旧累加偏心）+ idea-domain-grounding（双层三态基座、探索暂定满2轮结算闸、单源禁双写、L1按问题域切分、跨窗术语收敛与 ≤25 行常驻壳）+ domain-evidence（四类调研、EV≠交付验收硬排歧与换轨分拣）+ dev-continuity（最小切片达标即停、按相关变更判验收新鲜度与兼容未提交/旧记录、2败及全绿连叠复盘、运行态一致交接与留任裁判换轨协议）。",
   "version": "3.0.3",
   "suggestedPrompts": [
     "我日常有个一直觉得别扭想改进的点，或者做到一半撞墙了，用 problem-to-idea 陪我深挖真问题",
