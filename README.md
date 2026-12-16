@@ -2,7 +2,7 @@
 
 有个想法，却不知道先验证什么？项目改了几轮，AI 修掉了眼前的报错，你却越来越怀疑一开始就选错了方向？
 
-这套 **5 个可独立使用的 Markdown Skill** 面向用 AI 做项目的个人开发者、研究者和小团队。你说明想改善的结果和不能妥协的条件，AI 帮你查资料、比较做法、用真实样本验证第一版。换个窗口，还能从项目文件和实际进度接着做。
+这套 **5 个可独立使用的 Markdown Skill** 把 AI 定位为**主动型项目合伙人**，面向个人开发者、研究者和小团队。你说明想改善的结果和不能妥协的条件，AI 主动帮你查成熟做法、质疑过度复杂的载体、综合跨领域方案，再选择最合适的第一步（最小切片、可抛弃实验、设计定型或主动做减法）并用真实样本验证。换个窗口，还能从项目文件和实际进度接着做。
 
 [选择技能](#选择技能) · [安装](#安装) · [看交接实例](#看交接实例) · [使用边界](#使用边界)
 
@@ -42,7 +42,7 @@ flowchart TD
 | 只知道哪里不顺，说不清要做什么 | [problem-to-idea](problem-to-idea/skill/problem-to-idea/) | 具体场景、问题描述和成功标准 |
 | 已经有设想，想知道第一版怎么做 | [idea-domain-grounding](idea-domain-grounding-bundle/runtime/) | 推荐方案、取舍理由和验证方法 |
 | 一个技术限制或行业惯例会左右决定 | [domain-evidence](domain-evidence/skill/domain-evidence/) | 可追溯的依据、适用条件和待验证的部分 |
-| 两条路线都代价高，或旧方案越补越复杂 | [domain-shard-grounding](domain-shard-grounding/skill/domain-shard-grounding/) | 不同方案的风险和能区分它们的实验 |
+| 两条路线都代价高、想多视角破局，或旧方案越补越复杂 | [domain-shard-grounding](domain-shard-grounding/skill/domain-shard-grounding/) | 冲突焦点、跨域综合新思路与能区分路线的实验 |
 | 项目做到一半，要排障、交接或换方向 | [dev-continuity](dev-continuity/skill/dev-continuity/) | 核对过的进度、阻塞原因和下一步行动 |
 
 ## 安装
@@ -115,7 +115,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>维护与验证 · v3.1.0</summary>
+<summary>维护与验证 · v4.0.0</summary>
 
 查看[触发场景](evals/trigger-eval.md)、[端到端任务](evals/e2e-behavioral-tasks.md)和[设计演进记录](suite-evolution/)。修改套件或检查目标项目运行态一致性时，运行静态检查：
 

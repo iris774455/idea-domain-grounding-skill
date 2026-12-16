@@ -850,6 +850,15 @@ def check_skill_root(skill_root: Path, report: Report, label: Optional[str] = No
                 report.add("Skill本体同步", "FAIL", f"{prefix}references/{ref_file.name}", None, f"行数 {len(r_lines)} 超出 160 行软预算。")
             if len(r_text) > 6000:
                 report.add("Skill本体同步", "FAIL", f"{prefix}references/{ref_file.name}", None, f"字数 {len(r_text)} 超出 6,000 字软预算。")
+            for r_idx, r_line in enumerate(r_lines):
+                if len(r_line) > 340:
+                    report.add(
+                        "Skill本体同步",
+                        "WARN",
+                        f"{prefix}references/{ref_file.name}",
+                        r_idx + 1,
+                        f"参考文件单行长度 {len(r_line)} 字 (>340 字长墙提醒，建议拆分防指令稀释)。",
+                    )
 
     # idea-domain-grounding specific hard contract checks
     if skill_name == "idea-domain-grounding" or (skill_name is None and (skill_root / "references" / "deepening-guide.md").exists()):
@@ -1008,7 +1017,7 @@ def check_handoff_consistency(
                 "FAIL",
                 handoff_path.name,
                 None,
-                f"路线卡 `{rf.name}` 仍标 `[探索暂定]`，但 `{handoff_path.name}` 标为 `[稳态演进]`（状态矛盾；满 2 轮实质迭代请结算转正，或同步标 `[探索暂定迭代中]`）。",
+                f"路线卡 `{rf.name}` 仍标 `[探索暂定]`，但 `{handoff_path.name}` 标为 `[稳态演进]`（状态矛盾；持续实质迭代请显式结算转正，或同步标 `[探索暂定迭代中]`）。",
             )
         elif is_locked and h_state == "exploratory":
             report.add(
