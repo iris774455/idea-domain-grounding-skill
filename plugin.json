@@ -1,7 +1,7 @@
 {
   "name": "idea-domain-grounding",
-  "description": "面向个人与小团队的主动专业研发协作五件套（v3.0.2 在 v3.0.1 瘦身骨架上补齐抗长程漂移加固）：problem-to-idea（对话深化真问题、主动点出盲区与三态映射）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞与反保旧累加偏心）+ idea-domain-grounding（双层三态基座 truth+route+Deferred、探索暂定满2轮强制结算闸、单源禁双写、三层授权与 ≤25 行/≤800 字抗 Compaction 常驻壳）+ domain-evidence（探索/桥接/硬事实/故障四类调研与换轨分拣）+ dev-continuity（最小切片达标即停、2败及全绿连叠/主线受疑分层复盘、首轮缺Git建基、运行态一致交接与留任裁判换轨协议）。",
-  "version": "3.0.2",
+  "description": "面向个人与小团队的主动专业研发协作五件套（v3.0.3 在 v3.0.2 抗长程漂移上补齐领域证据与交付验收排歧及新鲜度闭环）：problem-to-idea（对话深化真问题、主动点出盲区与三态映射）+ domain-shard-grounding（全周期三档非对称 1-Hop 只读冲撞与反保旧累加偏心）+ idea-domain-grounding（双层三态基座、探索暂定满2轮结算闸、单源禁双写、L1按问题域切分、跨窗术语收敛与 ≤25 行常驻壳）+ domain-evidence（四类调研、EV≠交付验收硬排歧与换轨分拣）+ dev-continuity（最小切片达标即停、HANDOFF验收带@sha判新鲜度、2败及全绿连叠复盘、运行态一致交接与留任裁判换轨协议）。",
+  "version": "3.0.3",
   "suggestedPrompts": [
     "我日常有个一直觉得别扭想改进的点，或者做到一半撞墙了，用 problem-to-idea 陪我深挖真问题",
     "我这个设想跨多个硬专业（或有两条大路线拿不准 / 连修像缝合怪），用 domain-shard-grounding 做隔离冲撞把冲突和破局新路撞出来",
