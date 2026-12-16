@@ -5,7 +5,7 @@
 ## 目录分工
 
 - [`runtime/`](runtime/)：运行态技能目录（安装与分发唯一入口），采用一层直链渐进披露：
-  - `runtime/SKILL.md`：主技能入口（v4.0 五条结果硬底线 + 去配额化启发式：三尺度解耦、张力→机制综合、全周期建设性异议权、四类按势首步、双层三态基座、零黑话对话与单装降级底线）。
+  - `runtime/SKILL.md`：主技能入口（v4.0 五条结果硬底线 + 去配额化启发式：三尺度解耦、真实跨域关系综合、全周期建设性异议权、四类按势首步、双层三态基座、语境适配白话对话与单装降级底线）。
   - `runtime/references/templates.md`：双文件三态模板（`Hard Non-Goals` / `Deferred` 附重访条件 / 条件 `NR-xx`）、可选 ≤25 行原则型 `AGENTS.md` 合伙人微壳、留任黑盒裁判换轨概览与旧单文件兼容口径，按需加载。
   - `runtime/references/deepening-guide.md`：深化期治理细则、L0/L1 模板（过三闸自主收编早期双文件防双写，换轨一键退回双文件）与脚本+四维独立核验规范，按需加载。
   - `runtime/scripts/validate_grounding.py`：零第三方依赖 Python 静态校验脚本（支持早期双文件、深化期 L0/L1、`--skill-root`、`--suite-root` 五件套全量及可选 `--agents-md` 常驻壳预算、`--handoff-md` 运行态一致性与 `.git` 基线校验；无 Python 自动回退纯 Markdown 自检）。
