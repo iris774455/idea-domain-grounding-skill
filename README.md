@@ -115,7 +115,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>维护与验证 · v3.0.3</summary>
+<summary>维护与验证 · v3.1.0</summary>
 
 查看[触发场景](evals/trigger-eval.md)、[端到端任务](evals/e2e-behavioral-tasks.md)和[设计演进记录](suite-evolution/)。修改套件或检查目标项目运行态一致性时，运行静态检查：
 
